@@ -8,46 +8,57 @@ export default function About() {
   const ref = useRef<HTMLElement>(null);
   useReveal(ref);
   return (
-    <section id="about" ref={ref} className="section">
-      <div className="shell">
-        <div className="md:ml-auto md:w-[54%] lg:w-[48%]">
-          <p data-reveal className="chapter label mb-6">01 — About</p>
-          <h2 data-reveal className="h2">Behind<br />the <span className="text-gold">code.</span></h2>
-
-          <div data-reveal className="plate mt-8 p-6 md:p-8">
-            <div className="flex items-start gap-5">
-              <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-full border border-gold/40 bg-ivory md:hidden">
-                <Image src={site.portrait} alt="Portrait of Logesh Velmurugan" fill sizes="80px" className="object-cover object-top" />
+    <section id="about" ref={ref} aria-labelledby="about-title" className="section border-t border-line bg-surface">
+      <div className="wrap grid gap-12 lg:grid-cols-12 lg:gap-16">
+        {/* portrait column */}
+        <div className="lg:col-span-4" data-reveal>
+          <figure className="relative overflow-hidden rounded-[14px] bg-[#EEE8DE] max-w-[420px]">
+            <Image src={site.portrait} alt="Portrait of Logesh Velmurugan" width={600} height={600} sizes="(min-width: 1024px) 25vw, 80vw" className="w-full h-auto" />
+            <figcaption className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 bg-gradient-to-t from-bg/85 to-transparent p-4 pt-16">
+              <span className="text-sm font-bold">Logesh Velmurugan</span>
+              <span className="font-mono text-[0.68rem] text-paper/80">{site.location}</span>
+            </figcaption>
+          </figure>
+          <dl className="mt-8 max-w-[420px] divide-y divide-line border-y border-line text-sm">
+            {[
+              ["Currently", site.currentRole],
+              ["Education", "MCA · Karpagam Academy, 2025"],
+              ["Learning", "Java Full Stack · ExcelR"],
+              ["Languages", languages.join(", ")],
+            ].map(([k, v]) => (
+              <div key={k} className="grid grid-cols-[6.5rem_1fr] gap-3 py-3.5">
+                <dt className="eyebrow pt-0.5">{k}</dt><dd className="text-paper/90">{v}</dd>
               </div>
-              <div className="space-y-4 lede !text-[0.98rem]">
-                <p>
-                  I&apos;m a web developer based in <span className="text-ivory">Coimbatore</span>. I build websites and web applications end to end — the interface people see and the backend that keeps it running.
-                </p>
-                <p>
-                  At <span className="text-ivory">Weone Digital</span> I worked with the UI/UX team and took 7+ client websites live. I hold a B.Com and an <span className="text-ivory">MCA</span>, and I&apos;m now completing a Java Full Stack certification at ExcelR.
-                </p>
-              </div>
-            </div>
+            ))}
+          </dl>
+        </div>
 
-            <div className="rule my-6" />
-            <p className="label-muted mb-4">What I do</p>
-            <ul className="grid gap-x-6 gap-y-4 sm:grid-cols-2">
+        {/* story */}
+        <div className="lg:col-span-8">
+          <p className="eyebrow eyebrow-accent mb-5" data-reveal>02 — About</p>
+          <h2 id="about-title" className="h-section" data-reveal>From page builds<br className="hidden sm:block" /> to complete products.</h2>
+          <div className="mt-10 grid gap-6 md:grid-cols-2 md:gap-10" data-reveal>
+            <p className="body-lg">
+              I&apos;m a web developer at <span className="text-paper">Weone Digital</span> in Coimbatore. I started as a frontend developer, turning
+              the UI/UX team&apos;s designs into responsive HTML, CSS and JavaScript, and took my first client sites live.
+            </p>
+            <p className="body-lg">
+              Since then I&apos;ve moved on to complete websites in <span className="text-paper">WordPress</span>, stores in <span className="text-paper">Shopify and Liquid</span>,
+              and <span className="text-paper">Next.js</span> applications. I also look after the agency&apos;s own website, dashboard and CRM, and I keep client sites fast.
+            </p>
+          </div>
+
+          <div className="mt-14" data-reveal>
+            <p className="eyebrow mb-5">What I do</p>
+            <ul className="grid gap-px overflow-hidden rounded-[14px] border border-line bg-line sm:grid-cols-2 xl:grid-cols-3">
               {services.map((s, i) => (
-                <li key={s.title} className="flex gap-3">
-                  <span className="font-mono text-[0.7rem] text-gold pt-1">0{i + 1}</span>
-                  <div>
-                    <p className="font-bold text-[0.95rem]">{s.title}</p>
-                    <p className="text-sm text-stone leading-relaxed">{s.text}</p>
-                  </div>
+                <li key={s.title} className="bg-surface p-6 transition-colors hover:bg-surface2">
+                  <span className="font-mono text-xs text-accent">0{i + 1}</span>
+                  <h3 className="mt-4 text-lg font-bold tracking-tight">{s.title}</h3>
+                  <p className="mt-2 text-[0.92rem] leading-relaxed text-muted">{s.text}</p>
                 </li>
               ))}
             </ul>
-
-            <div className="rule my-6" />
-            <div className="flex flex-wrap items-center justify-between gap-4">
-              <p className="text-sm text-stone"><span className="label-muted mr-2">Speaks</span>{languages.join(" · ")}</p>
-              <a className="btn btn-ghost !py-2.5 !px-4 !text-[0.8rem]" href={site.resume} download>Download résumé <span className="arrow">↓</span></a>
-            </div>
           </div>
         </div>
       </div>

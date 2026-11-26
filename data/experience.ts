@@ -1,22 +1,29 @@
-export type Milestone = { id: string; year: string; title: string; org: string; period: string; note: string; current?: boolean };
+export type Entry = { id: string; period: string; title: string; org: string; place?: string; points: string[]; tags?: string[]; current?: boolean };
 
-// From the resume (public/resume/Logesh-Velmurugan-Resume.pdf).
-export const experience: Milestone[] = [
+// Work: résumé (Dec 2024 – May 2025) and the annual performance report (Dec 2025 – Nov 2026).
+export const work: Entry[] = [
   {
-    id: "bcom", year: "2020", title: "B.Com", org: "Mother Theresa Arts and Science College, Theni", period: "2020 — 2023",
-    note: "Built a foundation in business, accounting and economics — and an analytical way of solving problems.",
+    id: "weone-webdev", period: "Dec 2025 — Present", title: "Web Developer", org: "Weone Digital", place: "Coimbatore", current: true,
+    points: [
+      "841 hours of new development across 50+ client accounts — homepages, subpages, product pages and complete websites.",
+      "Shopify development for Narumugai, and annual maintenance of the YI One store (Next.js + MongoDB).",
+      "Owns Weone Digital's own website, works and pricing pages, internal dashboard and CRM improvements.",
+      "80+ performance and SEO optimisation tasks, plus corrections and QC on live client sites.",
+    ],
+    tags: ["WordPress", "Shopify", "Next.js", "MongoDB", "PHP", "SEO"],
   },
   {
-    id: "mca", year: "2023", title: "Master of Computer Applications", org: "Karpagam Academy of Higher Education, Coimbatore", period: "2023 — 2025 · CGPA 8.4",
-    note: "Focused on full stack web development. Final project: an AI system (CNN + LSTM) that predicts health conditions from body language.",
+    id: "weone-frontend", period: "Dec 2024 — May 2025", title: "Frontend Developer", org: "Weone Digital", place: "Coimbatore",
+    points: [
+      "Worked with the UI/UX team to turn designs into responsive websites in HTML5, CSS3 and JavaScript.",
+      "Took 7+ client websites live, including HIS Eyeness, GCS Technology, KNC Trust and Vinayak Concern.",
+    ],
+    tags: ["HTML5", "CSS3", "JavaScript"],
   },
-  {
-    id: "weone", year: "2024", title: "Frontend Developer", org: "Weone Digital, Coimbatore", period: "Dec 2024 — May 2025",
-    note: "Worked with the UI/UX team to build responsive websites in HTML5, CSS3 and JavaScript, and took 7+ client websites live.",
-  },
-  {
-    id: "now", year: "Now", title: "Freelance & Java Full Stack", org: "Freelance · ExcelR", period: "Ongoing",
-    note: "Building websites for clients while completing ExcelR's Java Full Stack certification: Spring Boot, React, SQL and APIs.",
-    current: true,
-  },
+];
+
+export const education: Entry[] = [
+  { id: "excelr", period: "In progress", title: "Java Full Stack Development", org: "ExcelR", place: "Bangalore", points: ["Certification covering Java, Spring Boot, React, SQL and APIs."], current: true },
+  { id: "mca", period: "2023 — 2025", title: "Master of Computer Applications · CGPA 8.4", org: "Karpagam Academy of Higher Education", place: "Coimbatore", points: ["Focus on full stack web development. Final project: AI that predicts health conditions from body language (CNN + LSTM)."] },
+  { id: "bcom", period: "2020 — 2023", title: "Bachelor of Commerce", org: "Mother Theresa Arts and Science College", place: "Theni", points: ["Foundation in business, accounting and economics."] },
 ];

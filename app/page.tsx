@@ -7,8 +7,10 @@ export default function Home() {
     "@type": "Person",
     name: site.name,
     jobTitle: "Web Developer",
+    worksFor: { "@type": "Organization", name: "Weone Digital" },
     url: site.url,
     sameAs: [site.linkedin, site.github],
+    knowsAbout: ["Next.js", "React", "WordPress", "Shopify", "PHP", "Node.js"],
     address: { "@type": "PostalAddress", addressLocality: "Coimbatore", addressCountry: "IN" },
   };
   return (

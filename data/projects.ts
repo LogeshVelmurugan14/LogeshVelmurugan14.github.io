@@ -1,19 +1,21 @@
-// Real client work. Screenshots in /public/projects were captured from the live sites.
-// To add a project: add an object below and drop `<slug>-desktop.jpg` / `<slug>-mobile.jpg` into /public/projects.
+// Featured client work. Screenshots in /public/projects were captured from the live sites.
+// To add a project: add an object and drop <slug>-full.jpg (1440 wide, full page) and <slug>-mobile.jpg (390×844) into /public/projects.
+// `layout` picks the composition used for it in the Work section.
 export type Project = {
   slug: string;
   title: string;
   client: string;
   category: string;
-  summary: string;
-  description: string;
-  highlights: string[];
+  year: string;
+  overview: string;
+  responsibilities: string[];
+  challenge: string;
+  solution: string;
   stack: string[];
-  role: string;
   liveUrl?: string;
   repoUrl?: string;
-  /** Paths under /public. Omit for projects without a public site. */
-  images?: { desktop?: string; mobile?: string };
+  images: { full: string; mobile: string };
+  layout: "wide" | "split" | "split-reverse" | "stacked";
 };
 
 export const projects: Project[] = [
@@ -22,72 +24,81 @@ export const projects: Project[] = [
     title: "HIS Eyeness",
     client: "HIS Eyeness",
     category: "Healthcare brand website",
-    summary: "Product website for an eye-care brand, organised around cataract, glaucoma and external eye care.",
-    description:
-      "A brand website that presents the company's eye-care range by care area. A full-width hero slider leads into product categories, company information and contact routes, with layouts that adapt from desktop to mobile.",
-    highlights: ["Care-area navigation for cataract, glaucoma and external eye care", "Full-width hero slider with category tabs", "Responsive layout from desktop to mobile"],
+    year: "2024–25",
+    overview: "A brand website for an eye-care company, presenting its products by care area: cataract, glaucoma and external eye care.",
+    responsibilities: ["Built the responsive page layouts from the UI/UX team's designs", "Implemented the hero slider with care-area tabs", "Took the site live"],
+    challenge: "A technical product range had to stay approachable for patients and doctors alike, on every screen size.",
+    solution: "Navigation is organised around the three care areas, and a full-width slider leads with one care area at a time.",
     stack: ["HTML5", "CSS3", "JavaScript"],
-    role: "Frontend development",
     liveUrl: "https://hiseyeness.com/",
-    images: { desktop: "/projects/hiseyeness-desktop.jpg", mobile: "/projects/hiseyeness-mobile.jpg" },
+    images: { full: "/projects/hiseyeness-full.jpg", mobile: "/projects/hiseyeness-mobile.jpg" },
+    layout: "wide",
   },
   {
     slug: "gcs-technology",
     title: "GCS Technology",
     client: "GCS Technology",
     category: "Business website",
-    summary: "Website for an IT accessories sales and service company — a one-stop destination for hardware.",
-    description:
-      "A business website for an IT accessories supplier. Product categories, brands and services are one click from the hero, and a persistent “Get a quote” call to action turns visitors into enquiries.",
-    highlights: ["Product and brand catalogue structure", "Quote-focused call to action", "Mobile-friendly navigation"],
+    year: "2024–25",
+    overview: "A website for a Coimbatore IT sales and service company: products, trusted brands, services and quote requests.",
+    responsibilities: ["Developed the homepage and product category sections", "Built the brand showcase and quote call-to-action", "Made every section responsive"],
+    challenge: "A wide catalogue — desktops, laptops, printers, networking, surveillance — had to be easy to scan.",
+    solution: "Clear category cards and a brand strip, with a persistent “Get a quote” action so visitors can enquire from any point.",
     stack: ["HTML5", "CSS3", "JavaScript"],
-    role: "Frontend development",
     liveUrl: "https://gcstechnology.in/",
-    images: { desktop: "/projects/gcs-technology-desktop.jpg", mobile: "/projects/gcs-technology-mobile.jpg" },
+    images: { full: "/projects/gcs-technology-full.jpg", mobile: "/projects/gcs-technology-mobile.jpg" },
+    layout: "split",
   },
   {
     slug: "knc-trust",
     title: "KNC Trust",
     client: "The Kuppuswamy Naidu Charity Trust",
     category: "Non-profit website",
-    summary: "Website for a charity trust for education and medical relief, with its legacy, trustees and donations.",
-    description:
-      "A website for a long-standing charity trust. It tells the founder's story and the trust's work in health and education, introduces the trustees, and makes donating a clear next step.",
-    highlights: ["Legacy storytelling in the hero", "Health, education and trustee sections", "Prominent donate action"],
+    year: "2024–25",
+    overview: "A website for a charity trust for education and medical relief, founded in 1948 — its legacy, trustees and work.",
+    responsibilities: ["Built the storytelling homepage and about sections", "Developed the trustees, health and education pages", "Implemented the donate call-to-action"],
+    challenge: "Decades of history and many people had to be presented with dignity without overwhelming visitors.",
+    solution: "A calm, editorial layout that tells the founder's story first, then introduces the trustees and the trust's work in sections.",
     stack: ["HTML5", "CSS3", "JavaScript"],
-    role: "Frontend development",
     liveUrl: "https://knctrust.org/",
-    images: { desktop: "/projects/knc-trust-desktop.jpg", mobile: "/projects/knc-trust-mobile.jpg" },
+    images: { full: "/projects/knc-trust-full.jpg", mobile: "/projects/knc-trust-mobile.jpg" },
+    layout: "split-reverse",
   },
   {
     slug: "vinayak-concern",
     title: "Vinayak Concern",
     client: "Vinayak Plumbing Engineering",
     category: "Corporate website",
-    summary: "Corporate website for a plumbing engineering and MEP contractor in Coimbatore.",
-    description:
-      "A corporate website for an MEP and plumbing contractor. Services, completed projects, clients and the team are each given their own section, with a fixed enquiry tab so a lead is always one click away.",
-    highlights: ["Services, projects, clients and team sections", "Always-visible enquiry tab", "Responsive hero slider"],
+    year: "2024–25",
+    overview: "A corporate website for a plumbing engineering and MEP contractor serving apartments, malls, industries and hospitals.",
+    responsibilities: ["Developed the homepage, services and projects sections", "Built the clients and team sections", "Added a fixed enquiry tab"],
+    challenge: "The company works across many building types, so the site had to show breadth without losing focus on enquiries.",
+    solution: "Separate sections for services, projects, clients and team, with an always-visible enquiry tab on every page.",
     stack: ["HTML5", "CSS3", "JavaScript"],
-    role: "Frontend development",
     liveUrl: "https://vinayakconcern.com/",
-    images: { desktop: "/projects/vinayak-concern-desktop.jpg", mobile: "/projects/vinayak-concern-mobile.jpg" },
-  },
-  {
-    slug: "body-language-ai",
-    title: "Body Language → Diagnosis",
-    client: "MCA final project",
-    category: "AI research project",
-    summary: "An AI system that analyses a patient's body language to predict potential health conditions.",
-    description:
-      "My MCA final-year project. Deep-learning models analyse patients' body language and predict potential health conditions: CNNs extract visual features and LSTMs model how movement changes over time.",
-    highlights: ["CNN visual feature extraction", "LSTM sequence modelling of movement", "Academic project — no public demo"],
-    stack: ["Python", "CNN", "LSTM", "Deep Learning"],
-    role: "Research & development",
+    images: { full: "/projects/vinayak-concern-full.jpg", mobile: "/projects/vinayak-concern-mobile.jpg" },
+    layout: "stacked",
   },
 ];
 
-/** More client sites I built or contributed to (logos from my previous portfolio). */
+/** Recent work at Weone Digital (annual report, Nov 2026). No public screenshots. */
+export const moreWork = [
+  { name: "YI One store", type: "E-commerce · annual maintenance", stack: "Next.js · MongoDB", status: "Live" },
+  { name: "Narumugai", type: "Shopify store + AI product imagery", stack: "Shopify · Liquid", status: "Live" },
+  { name: "Evergreen Water Solutions", type: "Business website", stack: "WordPress", status: "Completed" },
+  { name: "Western Tour and Travel", type: "Business website", stack: "Web", status: "Completed" },
+  { name: "INNOUT", type: "Website — homepage delivered", stack: "Web", status: "In progress" },
+  { name: "Yappan Pumps", type: "Website — homepage delivered", stack: "Web", status: "In progress" },
+  { name: "Weone Digital", type: "Agency website, dashboard & CRM", stack: "In-house", status: "Ongoing" },
+];
+
+export const research = {
+  title: "Body language → diagnosis",
+  text: "MCA final project: an AI system that analyses patients' body language and predicts potential health conditions, using CNNs for visual features and LSTMs for movement over time.",
+  stack: ["Python", "CNN", "LSTM", "Deep learning"],
+};
+
+/** Earlier client sites (logos from the previous portfolio). */
 export const moreClients = [
   { name: "ARK", logo: "/clients/ark.webp" },
   { name: "Magna", logo: "/clients/magna.webp" },
@@ -96,6 +107,3 @@ export const moreClients = [
   { name: "Shine Interio", logo: "/clients/shine-interio.webp" },
   { name: "Skyline", logo: "/clients/skyline.webp" },
 ];
-
-/** Projects that have screenshots (used by the 3D display). */
-export const showcase = projects.filter((p) => p.images?.desktop);
