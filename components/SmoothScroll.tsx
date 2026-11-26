@@ -14,6 +14,7 @@ export default function SmoothScroll() {
     if (reduced) return; // native scrolling only
     const lenis = new Lenis({ lerp: 0.1 });
     setLenis(lenis);
+    (window as unknown as { __lenis?: Lenis }).__lenis = lenis;
     lenis.on("scroll", ScrollTrigger.update);
     const tick = (t: number) => lenis.raf(t * 1000);
     gsap.ticker.add(tick);

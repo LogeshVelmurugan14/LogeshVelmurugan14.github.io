@@ -1,32 +1,27 @@
-import type { Project } from "@/data/projects";
+import Image from "next/image";
 
-/** Pure-CSS device frames with abstract placeholder UI. Swap for real screenshots via <img> later. */
-export default function DeviceMockup({ device, label }: { device: Project["device"]; label: string }) {
-  const Desktop = (
-    <div className="w-full rounded-md border border-stone/30 bg-graphite overflow-hidden shadow-lg">
-      <div className="flex items-center gap-1 px-2 py-1 border-b border-stone/20">
-        {[0, 1, 2].map((i) => <span key={i} className="h-1.5 w-1.5 rounded-full bg-stone/40" />)}
-      </div>
-      <div className="aspect-[16/10] p-3 space-y-2 bg-gradient-to-br from-ink to-graphite">
-        <div className="h-2 w-1/3 rounded bg-gold/70" />
-        <div className="h-1.5 w-2/3 rounded bg-stone/30" />
-        <div className="grid grid-cols-3 gap-2 pt-2">{[0, 1, 2].map((i) => <div key={i} className="h-10 rounded bg-stone/15" />)}</div>
-      </div>
-    </div>
-  );
-  const Phone = (
-    <div className="w-[26%] shrink-0 rounded-xl border border-stone/40 bg-graphite p-1 shadow-lg">
-      <div className="aspect-[9/17] rounded-lg bg-gradient-to-b from-ink to-graphite p-1.5 space-y-1.5">
-        <div className="h-1.5 w-1/2 rounded bg-gold/70" />
-        <div className="h-8 rounded bg-stone/15" />
-        <div className="h-1 w-3/4 rounded bg-stone/30" />
-      </div>
-    </div>
-  );
+/** Desktop browser frame + phone frame around real screenshots. Either image is optional. */
+export default function DeviceMockup({ desktop, mobile, title, priority = false }: { desktop?: string; mobile?: string; title: string; priority?: boolean }) {
   return (
-    <div role="img" aria-label={`${label} mockup (placeholder)`} className="flex items-end gap-3">
-      {device !== "phone" && Desktop}
-      {device !== "desktop" && Phone}
+    <div className="relative pb-[6%] pr-[7%]">
+      {desktop && (
+        <figure className="overflow-hidden rounded-[10px] border border-ivory/[0.12] bg-graphite shadow-[0_40px_80px_-30px_rgba(0,0,0,0.9)]">
+          <div className="flex items-center gap-2 border-b border-ivory/[0.08] px-3 py-2">
+            <span className="flex gap-1.5" aria-hidden>{[0, 1, 2].map((i) => <span key={i} className="h-2 w-2 rounded-full bg-ivory/15" />)}</span>
+            <span className="mx-auto max-w-[60%] truncate rounded-full bg-ink/70 px-3 py-0.5 font-mono text-[0.6rem] text-stone">{title}</span>
+          </div>
+          <div className="relative aspect-[16/10]">
+            <Image src={desktop} alt={`${title} — desktop screenshot`} fill sizes="(max-width: 768px) 92vw, 50vw" className="object-cover object-top" priority={priority} />
+          </div>
+        </figure>
+      )}
+      {mobile && (
+        <figure className="absolute bottom-0 right-0 w-[24%] min-w-[78px] overflow-hidden rounded-[14px] border-[3px] border-[#222] bg-[#222] shadow-[0_30px_60px_-20px_rgba(0,0,0,0.95)] ring-1 ring-gold/40">
+          <div className="relative aspect-[390/844] overflow-hidden rounded-[10px]">
+            <Image src={mobile} alt={`${title} — mobile screenshot`} fill sizes="160px" className="object-cover object-top" />
+          </div>
+        </figure>
+      )}
     </div>
   );
 }

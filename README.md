@@ -1,8 +1,8 @@
-# Logesh Velmurugan — 3D Interactive Developer Portfolio
+# Logesh Velmurugan — Character-Driven 3D Portfolio
 
-Next.js 15 (App Router) · TypeScript · Tailwind CSS · Three.js · React Three Fiber · Drei · GSAP + ScrollTrigger · Lenis.
+Next.js 15 (App Router) · TypeScript · Tailwind CSS · Three.js · React Three Fiber · Drei · GSAP ScrollTrigger · Lenis.
 
-A fixed 3D scene sits behind the page. A character walks, sits and types, points at your skills, walks along your experience timeline and finally turns to face the visitor — all driven by scroll across six scenes: **Intro → About → Skills → Projects → Experience → Contact** (plus a small Playground).
+A fixed 3D studio sits behind the page. A black-and-champagne-gold character walks in, sits at the desk and types (Hero), presents a portrait board (About), points at floating skill tiles (Skills), presents real client sites on a large display while a laptop opens (Work), walks along a timeline of monoliths (Journey), then turns to the visitor and waves (Contact).
 
 ## Run it
 
@@ -12,71 +12,43 @@ npm run dev          # http://localhost:3000
 npm run build && npm start   # production check
 npm run lint         # type-check (tsc --noEmit)
 ```
-Requires Node 20+.
 
-## What is real and what is a placeholder
+## Where content lives
 
-| Item | Status |
+| What | File |
 |---|---|
-| Hero text, skills, About facts (1.5+ yrs, 35+ projects, B.Com, MCA), LinkedIn/GitHub | Real (from your brief) |
-| Resume | Your PDF from the old site, copied to `public/resume/Logesh-Velmurugan-Resume.pdf` |
-| **Projects (6 cards)** | **Placeholders.** Edit `data/projects.ts` |
-| **Email** | **Placeholder** `your-email@example.com`. Set `NEXT_PUBLIC_CONTACT_EMAIL` or edit `data/site.ts` |
-| **Character** | **Placeholder procedural figure** until you add `public/models/character.glb` |
-| Experience dates/employers | Intentionally generic. Add real ones in `data/experience.ts` |
-| Contact form | Real validation. Real submission **only once you set an endpoint** (below). Until then it shows an honest "not sent" message — never a fake success |
+| Name, email, links, résumé, stats, services, languages | `data/site.ts` |
+| Projects (case studies + more-clients logo wall) | `data/projects.ts` |
+| Journey timeline | `data/experience.ts` |
+| Skill groups | `data/skills.ts` |
+| Hero copy | `components/sections/Hero.tsx` |
 
-## Change content
-- `data/site.ts` — name, email, links, resume path, form endpoint
-- `data/skills.ts` — skill groups (no percentages on purpose)
-- `data/experience.ts` — timeline milestones
-- `data/projects.ts` — projects (title, summary, stack, role, `liveUrl`, `repoUrl`, `device: "desktop" | "phone" | "both"`). Set `placeholder: false` for real ones. Each entry drives its card and its detail modal.
-- Headline/hero copy: `components/sections/Hero.tsx`. About copy: `components/sections/About.tsx`
-- Colours: `tailwind.config.ts` (ink `#111111`, graphite `#1C1C1C`, gold `#D6A85F`, ivory `#F5F0E8`, stone `#A6A29C`, softgold `#E8C98D`)
+**Add a project:** append an object to `projects` in `data/projects.ts` and put `<slug>-desktop.jpg` (1440×900) and `<slug>-mobile.jpg` (390×844) in `public/projects/`. Projects with screenshots appear on the 3D display automatically.
 
-## Make the contact form send real messages
-1. Create a free form at Formspree (or Web3Forms).
-2. Put the endpoint in `.env.local` (copy `.env.example`):
-   ```
-   NEXT_PUBLIC_FORM_ENDPOINT=https://formspree.io/f/xxxxxxx
-   ```
-   Web3Forms: endpoint `https://api.web3forms.com/submit` plus `NEXT_PUBLIC_FORM_ACCESS_KEY=...`.
-3. Restart the dev server. Submit a test message and confirm it arrives in your inbox. "Thanks — your message was sent" appears only when the service returns success.
+All content comes from the résumé and the previous PHP portfolio. Screenshots in `public/projects` were captured from the live sites (hiseyeness.com, gcstechnology.in, knctrust.org, vinayakconcern.com).
 
-## Replace the character with your own GLB
-The app loads `public/models/character.glb` automatically if it exists; otherwise it shows the procedural placeholder.
+## The character
 
-**Workflow (Mixamo + Blender):**
-1. Get a rigged humanoid: make one in Ready Player Me / VRoid / Blender, or download a free one from Sketchfab (check the licence).
-2. Upload it to **mixamo.com** (auto-rig if needed). Download these animations **"With Skin"** for the first and **"Without Skin"** for the rest, FBX, 30 fps: *Idle*, *Walking*, *Sitting / Typing* (e.g. "Sit To Type" or "Typing"), *Pointing*, *Waving*.
-3. In **Blender**: import the skinned FBX, import the other FBXs, and in the Nonlinear Animation editor push each action down as a strip. **Rename the actions exactly:** `idle`, `walk`, `type`, `point`, `wave`. (Different names? edit `GLB_CLIPS` in `components/scene/Character.tsx`.)
-4. Export as **glTF Binary (.glb)** with *Animation → NLA tracks / all actions* enabled.
-5. Compress (target 2–5 MB):
-   ```bash
-   npx @gltf-transform/cli optimize character.glb public/models/character.glb --compress meshopt --texture-compress webp
-   ```
-   Meshopt is recommended because it needs no external decoder download.
-6. Check facing: the model must face **+Z** at rotation 0 and stand with feet at y = 0. Scale so it is about 1.8 units tall (the code scales it by 1.1 on desktop).
-7. The chair/desk in the About scene are sized for the placeholder. Adjust `Desk` in `components/scene/World.tsx` if your model sits differently.
+- Model: `public/models/character.glb` — the rigged “X Bot” from the three.js examples (Mixamo skeleton, `idle` + `walk` clips), recoloured in code to matte black with champagne-gold joints.
+- Sitting, typing, presenting, pointing, waving and looking at the visitor are added procedurally on top of the clips (`components/scene/Character.tsx`): each pose aims limb bones at directions in the character's own space, so any **Mixamo-rigged** replacement with the same bone names works without code changes.
+- To use a custom character: export a Mixamo-rigged GLB with clips named `idle` and `walk`, facing +Z, feet at y = 0, about 1.8 units tall, and replace the file. Optional compression: `npx @gltf-transform/cli optimize in.glb public/models/character.glb --compress meshopt`.
 
-## Add or change a scene
-- Poses per scene: `buildPoses()` in `lib/state.ts` (camera, character x, rotation). Rest action per scene: `REST_ACTIONS`.
-- Scroll wiring (GSAP ScrollTrigger): `components/Director.tsx`.
-- 3D props: `components/scene/World.tsx`. Character logic/animations: `components/scene/Character.tsx`.
+## How the scroll story works
 
-## Performance, accessibility, fallbacks
-- Mobile (≤767px): lower DPR, no antialias, fewer particles, no mouse parallax, smaller character placed above the content.
-- `prefers-reduced-motion` and the nav "Motion" toggle: disables smooth scroll, loader animation, reveal animations, walking/idle motion and parallax.
-- No WebGL, or a lost WebGL context: the 3D layer is replaced by a lightweight gradient background and a notice; all content still works.
-- The 3D bundle is loaded with `next/dynamic` (client only). The GLB is only fetched if present. R3F disposes scene resources on unmount; GLB geometries/materials are disposed explicitly.
-- Keyboard: skip link, focus styles, accessible modal (focus trap, Esc to close), labelled form with error messages.
-- A single `404` request to `/models/character.glb` in the browser console is expected until you add a GLB (it is how the app checks whether the file exists).
+- `lib/state.ts` — scene ids, per-scene poses (camera + character position/rotation), rest action per scene.
+- `components/Director.tsx` — one ScrollTrigger per transition; every frame the target pose is computed from all segments in order (deterministic at any scroll speed) and the live pose eases toward it.
+- `components/scene/World.tsx` — the studio set: workstation + floating device mockups, portrait board, skill tiles, project display + opening laptop, timeline monoliths, contact portal.
 
-## Deploy to Netlify
-1. Push the project to GitHub.
-2. Netlify → *Add new site → Import from Git*. Build command `npm run build` (already in `netlify.toml`). Netlify detects Next.js automatically.
-3. Add the environment variables from `.env.example` (Site settings → Environment variables), including `NEXT_PUBLIC_SITE_URL` with your final URL (used for SEO/OG tags), then redeploy.
-4. Replace `public/og.png` (1200×630) with a real social preview image.
+## Contact form
 
-## Tested
-See the end of this README's delivery note; nothing here is claimed beyond: production build passes, type-check passes, and a headless Chromium run covering every scene, modal, form validation, mobile viewport, no-WebGL fallback and reduced motion. It has **not** been tested on a real GPU, on real phones, on Safari/Firefox, or deployed to Netlify.
+Set `NEXT_PUBLIC_FORM_ENDPOINT` (Formspree, or Web3Forms + `NEXT_PUBLIC_FORM_ACCESS_KEY`) in `.env.local` / Netlify env vars. Without it the form validates but tells the visitor honestly that nothing was sent and shows the email address.
+
+## Accessibility & fallbacks
+
+- `prefers-reduced-motion` and the nav “Motion” toggle: no smooth scroll, no walk/idle animation, poses switch instantly.
+- No WebGL / lost context: lightweight gradient background, all content still works.
+- Mobile (≤767px): character framed above the text, lower DPR, fewer particles, no parallax. Portrait tablets pull the camera back to keep the set in frame.
+
+## Deploy (Netlify)
+
+Import the repo, build command `npm run build` (already in `netlify.toml`), add the env vars from `.env.example` including `NEXT_PUBLIC_SITE_URL`.

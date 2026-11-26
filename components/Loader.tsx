@@ -19,22 +19,23 @@ export default function Loader({ onDone }: { onDone: () => void }) {
     if (remember) { try { window.sessionStorage.setItem(SEEN, "1"); } catch { /* ignore */ } }
     const el = root.current;
     if (el && !reduced) {
-      gsap.to(el, { opacity: 0, duration: 0.6, ease: "power2.inOut", onComplete: () => { setVisible(false); onDone(); } });
+      gsap.to(el, { yPercent: -100, duration: 0.9, ease: "power4.inOut", onComplete: () => { setVisible(false); } });
+      window.setTimeout(onDone, 350);
     } else { setVisible(false); onDone(); }
   };
 
   useEffect(() => {
     let seen = false;
     try { seen = window.sessionStorage.getItem(SEEN) === "1"; } catch { /* ignore */ }
-    if (reduced || seen) { finished.current = true; setVisible(false); onDone(); return; }
-
-    // Real-ish progress: advances over a minimum time, and completes once the 3D scene reports ready (4.5s hard cap).
+    // Even on repeat visits wait (briefly) for the 3D assets, so the intro walk isn't missed.
+    const minTime = reduced ? 0 : seen ? 300 : 1500;
     const start = performance.now();
     let raf = 0;
     const loop = () => {
       const elapsed = performance.now() - start;
-      const timePct = Math.min(1, elapsed / 1600);
-      const cap = sceneState.ready || elapsed > 4500 ? 1 : 0.9;
+      const timePct = minTime ? Math.min(1, elapsed / minTime) : 1;
+      // completes once the 3D scene reports its assets loaded (6s hard cap, e.g. slow networks / no WebGL)
+      const cap = sceneState.ready || elapsed > 6000 ? 1 : 0.92;
       const p = Math.min(timePct, cap);
       setPct(Math.round(p * 100));
       if (p >= 1) finish(true); else raf = requestAnimationFrame(loop);
@@ -46,13 +47,21 @@ export default function Loader({ onDone }: { onDone: () => void }) {
 
   if (!visible) return null;
   return (
-    <div ref={root} role="status" aria-label="Loading portfolio" className="fixed inset-0 z-[100] bg-ink flex flex-col items-center justify-center">
-      <div className="text-6xl font-extrabold tracking-tight text-ivory">L<span className="text-gold">V</span></div>
-      <div className="mt-6 h-px w-48 bg-graphite overflow-hidden"><div className="h-full bg-gold" style={{ width: `${pct}%` }} /></div>
-      <p className="label mt-3 !text-stone">{pct}%</p>
-      <button onClick={() => finish(true)} className="mt-10 text-sm text-stone underline underline-offset-4 hover:text-softgold">
-        Skip intro
-      </button>
+    <div ref={root} role="status" aria-label="Loading portfolio" className="fixed inset-0 z-[100] bg-ink flex flex-col justify-between">
+      <div className="shell flex items-center justify-between pt-6">
+        <span className="label-muted">Logesh Velmurugan</span>
+        <span className="label-muted hidden sm:block">Portfolio — {new Date().getFullYear()}</span>
+      </div>
+      <div className="shell">
+        <p className="label mb-4">Preparing the studio</p>
+        <div className="flex items-end justify-between gap-6">
+          <p className="font-extrabold tracking-[-0.05em] leading-[0.85] text-[clamp(5rem,18vw,15rem)] tabular-nums">
+            {String(pct).padStart(2, "0")}<span className="text-gold">%</span>
+          </p>
+          <button onClick={() => finish(true)} className="mb-4 label-muted link-u hover:!text-ivory">Skip intro</button>
+        </div>
+        <div className="mt-4 mb-10 h-px w-full bg-ivory/10"><div className="h-full bg-gold transition-[width] duration-200" style={{ width: `${pct}%` }} /></div>
+      </div>
     </div>
   );
 }

@@ -1,9 +1,22 @@
-export type Milestone = { id: string; title: string; period: string; note: string; current?: boolean };
+export type Milestone = { id: string; year: string; title: string; org: string; period: string; note: string; current?: boolean };
 
-// Dates/employers intentionally generic: add real ones here when you want them shown.
+// From the resume (public/resume/Logesh-Velmurugan-Resume.pdf).
 export const experience: Milestone[] = [
-  { id: "intern", title: "Frontend Internship", period: "6 months", note: "Hands-on frontend work in a team setting: building and polishing interfaces." },
-  { id: "freelance", title: "Freelance Development", period: "Ongoing", note: "Websites and web applications delivered directly to clients." },
-  { id: "pro", title: "Professional Experience", period: "Combined 1.5+ years", note: "Across internship, freelance and professional work: 35+ live projects." },
-  { id: "learning", title: "Learning Java Full Stack", period: "Now", note: "Extending into Java and Spring Boot for end-to-end applications.", current: true },
+  {
+    id: "bcom", year: "2020", title: "B.Com", org: "Mother Theresa Arts and Science College, Theni", period: "2020 — 2023",
+    note: "Built a foundation in business, accounting and economics — and an analytical way of solving problems.",
+  },
+  {
+    id: "mca", year: "2023", title: "Master of Computer Applications", org: "Karpagam Academy of Higher Education, Coimbatore", period: "2023 — 2025 · CGPA 8.4",
+    note: "Focused on full stack web development. Final project: an AI system (CNN + LSTM) that predicts health conditions from body language.",
+  },
+  {
+    id: "weone", year: "2024", title: "Frontend Developer", org: "Weone Digital, Coimbatore", period: "Dec 2024 — May 2025",
+    note: "Worked with the UI/UX team to build responsive websites in HTML5, CSS3 and JavaScript, and took 7+ client websites live.",
+  },
+  {
+    id: "now", year: "Now", title: "Freelance & Java Full Stack", org: "Freelance · ExcelR", period: "Ongoing",
+    note: "Building websites for clients while completing ExcelR's Java Full Stack certification: Spring Boot, React, SQL and APIs.",
+    current: true,
+  },
 ];

@@ -5,15 +5,14 @@ import SmoothScroll from "./SmoothScroll";
 import Director from "./Director";
 import Loader from "./Loader";
 import Nav from "./Nav";
+import Footer from "./Footer";
 import Hero from "./sections/Hero";
 import About from "./sections/About";
 import Skills from "./sections/Skills";
 import Projects from "./sections/Projects";
 import Experience from "./sections/Experience";
-import Playground from "./sections/Playground";
 import Contact from "./sections/Contact";
 import { sceneState } from "@/lib/state";
-import { site } from "@/data/site";
 
 export default function Portfolio() {
   const [ready, setReady] = useState(false);
@@ -29,7 +28,8 @@ export default function Portfolio() {
 
   return (
     <>
-      <SceneLayer />
+      <SceneLayer started={ready} />
+      <div className="grain" aria-hidden />
       <SmoothScroll />
       <Director />
       <Loader onDone={() => setReady(true)} />
@@ -40,12 +40,9 @@ export default function Portfolio() {
         <Skills />
         <Projects />
         <Experience />
-        <Playground />
         <Contact />
       </main>
-      <footer className="relative z-10 px-6 py-8 text-center text-sm text-stone border-t border-gold/10 bg-ink">
-        © {new Date().getFullYear()} {site.name}. Built with Next.js, Three.js and GSAP.
-      </footer>
+      <Footer />
     </>
   );
 }
