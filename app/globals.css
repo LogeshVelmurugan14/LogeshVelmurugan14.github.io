@@ -1,0 +1,30 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color-scheme: dark; }
+html { background: #111111; }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+body {
+  background: #111111;
+  color: #F5F0E8;
+  font-family: "Manrope Variable", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+::selection { background: #D6A85F; color: #111111; }
+.label { font-family: "IBM Plex Mono", monospace; font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase; color: #D6A85F; }
+.section { position: relative; min-height: 100vh; padding: 7rem 1.5rem; display: flex; align-items: center; }
+.panel { background: rgba(28,28,28,0.78); backdrop-filter: blur(10px); border: 1px solid rgba(214,168,95,0.18); border-radius: 1rem; }
+.btn { display: inline-flex; align-items: center; gap: .5rem; padding: .85rem 1.4rem; border-radius: 999px; font-weight: 600; font-size: .9rem; transition: transform .2s, background .2s, color .2s, border-color .2s; }
+.btn:hover { transform: translateY(-2px); }
+.btn-gold { background: #D6A85F; color: #111; }
+.btn-gold:hover { background: #E8C98D; }
+.btn-ghost { border: 1px solid rgba(245,240,232,.3); color: #F5F0E8; }
+.btn-ghost:hover { border-color: #D6A85F; color: #E8C98D; }
+:focus-visible { outline: 2px solid #E8C98D; outline-offset: 3px; }
+.sr-only-skip { position: absolute; left: -9999px; }
+.sr-only-skip:focus { left: 1rem; top: 1rem; z-index: 100; background: #D6A85F; color: #111; padding: .5rem 1rem; border-radius: .5rem; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; } }
+
+@media (max-width: 767px) { .section { padding-top: 40vh; } }
