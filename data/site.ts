@@ -72,3 +72,44 @@ export const journey = [
   { period: "Dec 2024 – May 2025", title: "Frontend Developer", org: "WeOne Digital Pvt. Ltd." },
   { period: "Certification", title: "Java Full Stack Development", org: "ExcelR, Bangalore" },
 ];
+
+/** "Currently" strip. From the 2025–26 annual report (current work and goals). */
+export const currently = [
+  { k: "Building", v: "Client websites & Shopify stores at WeOne Digital" },
+  { k: "Learning", v: "Advanced Next.js & TypeScript" },
+  { k: "Exploring", v: "AI-assisted development with Claude" },
+  { k: "Based in", v: "Coimbatore, India" },
+];
+
+/** Lines typed in the code window (real facts only). */
+export const codeLines = [
+  "const logesh = {",
+  "  role: \"Full Stack Developer\",",
+  "  company: \"WeOne Digital\",",
+  "  location: \"Coimbatore, India\",",
+  "  stack: [\"Next.js\", \"React\", \"PHP\", \"Node.js\", \"MySQL\"],",
+  "  cms: [\"WordPress\", \"Shopify\"],",
+  "  projectsDelivered: \"50+\",",
+  "  learning: \"Java Full Stack · Spring Boot\",",
+  "};",
+  "",
+  "logesh.build(\"your next idea\"); // ✨",
+];
+
+/**
+ * Service packages. `price` is optional: leave it "" to show "Custom quote".
+ * Example: price: "₹15,000"
+ */
+export const packages = [
+  { name: "Landing Page", price: "", for: "Launch a product, event or campaign fast.", items: ["One high-converting page", "Responsive on every screen", "Contact or lead form", "Speed & SEO basics"] },
+  { name: "Business Website", price: "", for: "A complete site your business can grow with.", items: ["Up to 8 pages in WordPress or Next.js", "Easy content editing", "Speed & SEO optimisation", "Launch and hosting setup"], featured: true },
+  { name: "E-commerce Store", price: "", for: "Sell online with a store that converts.", items: ["Shopify store & custom theme", "Product, cart and checkout setup", "Payment & shipping configuration", "Training to run your store"] },
+];
+
+/** Real client quotes only. The Testimonials section stays hidden while this is empty.
+ *  Example: { quote: "…", name: "Name", role: "Founder, Company" } */
+export const testimonials: { quote: string; name: string; role: string }[] = [];
+
+/** Short notes / blog posts. The Notes section stays hidden while this is empty.
+ *  Example: { title: "…", date: "2026-11-20", summary: "…", href: "https://…" } */
+export const notes: { title: string; date: string; summary: string; href?: string }[] = [];

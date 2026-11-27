@@ -1,8 +1,10 @@
 "use client";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
+import gsap from "gsap";
 import { media } from "@/data/site";
 import { useReducedMotion } from "@/lib/motion";
+import { introDone } from "@/lib/intro";
 
 /**
  * Full-height hero character. Plays the walk-in intro once, then the seated loop.
@@ -21,10 +23,28 @@ export default function HeroStage() {
     const i = intro.current, l = loop.current;
     if (!i || !l) return;
     const toLoop = () => { l.play().then(() => setPhase("loop")).catch(() => setPhase("still")); };
-    i.play().then(() => setPhase("intro")).catch(toLoop);
+    let live = true;
+    introDone.then(() => { if (live) i.play().then(() => setPhase("intro")).catch(toLoop); });
     i.addEventListener("ended", toLoop);
     i.addEventListener("error", toLoop);
-    return () => { i.removeEventListener("ended", toLoop); i.removeEventListener("error", toLoop); };
+    return () => { live = false; i.removeEventListener("ended", toLoop); i.removeEventListener("error", toLoop); };
+  }, [reduced]);
+
+  // the character turns slightly toward the cursor (desktop pointers only), giving the flat video real depth
+  const stage = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = stage.current;
+    if (reduced || !el || !window.matchMedia("(pointer: fine)").matches) return;
+    gsap.set(el, { transformPerspective: 1200 });
+    const rotY = gsap.quickTo(el, "rotationY", { duration: 0.9, ease: "power3.out" });
+    const rotX = gsap.quickTo(el, "rotationX", { duration: 0.9, ease: "power3.out" });
+    const x = gsap.quickTo(el, "x", { duration: 1.1, ease: "power3.out" });
+    const on = (e: PointerEvent) => {
+      const nx = e.clientX / window.innerWidth - 0.5, ny = e.clientY / window.innerHeight - 0.5;
+      rotY(nx * 9); rotX(-ny * 5); x(nx * 18);
+    };
+    window.addEventListener("pointermove", on, { passive: true });
+    return () => window.removeEventListener("pointermove", on);
   }, [reduced]);
 
   // each piece of media sits in a box of its own shape (bottom-centred) so the feathered edge follows its real edge
@@ -32,7 +52,7 @@ export default function HeroStage() {
   // contrast() crushes the generated video's near-black background to true black so it sits seamlessly on the page
   const vid = `${base} aspect-[9/16] w-auto [filter:contrast(1.22)_brightness(0.93)]`;
   return (
-    <div className="relative mx-auto h-[62svh] w-full sm:h-[75svh] lg:h-full lg:min-h-[640px]">
+    <div ref={stage} className="relative mx-auto h-[62svh] w-full will-change-transform sm:h-[75svh] lg:h-full lg:min-h-[640px]">
       <Image src={media.hero} alt="Logesh Velmurugan, illustrated, sitting in an office chair beside his desk" width={1199} height={1312} priority sizes="(min-width: 1024px) 40vw, 90vw"
         className={`${base} w-auto ${phase === "still" ? "opacity-100" : "opacity-0"}`} />
       {!reduced && (

@@ -2,7 +2,8 @@
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { nav } from "@/data/site";
-import { getLenis, scrollToId } from "@/lib/lenis";
+import { getLenis } from "@/lib/lenis";
+import { wipeTo } from "./PageWipe";
 import { isReduced } from "@/lib/motion";
 import { ArrowRight } from "./Icons";
 import { openContact } from "./ContactModal";
@@ -48,7 +49,7 @@ export default function Header() {
     return () => { window.removeEventListener("keydown", onKey); document.body.style.overflow = ""; getLenis()?.start(); };
   }, [open]);
 
-  const go = (id: string) => (e: React.MouseEvent) => { e.preventDefault(); setOpen(false); scrollToId(id); };
+  const go = (id: string) => (e: React.MouseEvent) => { e.preventDefault(); setOpen(false); wipeTo(id); };
 
   return (
     <header ref={root} className={`fixed inset-x-0 top-0 z-50 transition-[background-color,border-color] duration-500 ${scrolled || open ? "border-b border-[var(--border)] bg-[var(--header-bg)] backdrop-blur-xl" : "border-b border-transparent [html[data-theme=light]_&]:bg-[var(--header-bg)] [html[data-theme=light]_&]:backdrop-blur-xl"}`}>
