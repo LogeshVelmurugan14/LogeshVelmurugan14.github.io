@@ -25,6 +25,9 @@ export const media = {
   laptop: "/media/skills-laptop.jpg",
   devices: "/media/build-devices.jpg",
   chart: "/media/journey-chart.jpg",
+  standing: "/media/character-standing.png",
+  /** Optional third video for the closing section (e.g. a wave). Set to "/media/cta.mp4" once the file is in /public/media. */
+  ctaVideo: "/media/closing.mp4",
 };
 
 export const nav = [
@@ -32,21 +35,22 @@ export const nav = [
   { id: "about", label: "About" },
   { id: "education", label: "Education" },
   { id: "skills", label: "Skills" },
-  { id: "projects", label: "Projects" },
+  { id: "showcase", label: "Showcase" },
   { id: "experience", label: "Experience" },
   { id: "contact", label: "Contact" },
 ];
 
 export const stats = [
   { icon: "briefcase", value: 1.5, suffix: "+", decimals: 1, label: "Years Experience" },
-  { icon: "trophy", value: 35, suffix: "+", decimals: 0, label: "Projects Delivered" },
+  { icon: "trophy", value: 50, suffix: "+", decimals: 0, label: "Projects Delivered" },
   { icon: "pin", text: "Coimbatore", label: "India" },
+  { icon: "rocket", value: 80, suffix: "+", decimals: 0, label: "Performance & SEO Tasks" },
 ] as const;
 
 export const education = [
-  { title: "Bachelor of Commerce (B.Com)", detail: "Mother Theresa Arts and Science College, Theni · 2020 – 2023" },
-  { title: "Master of Computer Applications (MCA)", detail: "Karpagam Academy of Higher Education, Coimbatore · 2023 – 2025 · CGPA 8.4" },
-  { title: "Java Full Stack Development", detail: "ExcelR, Bangalore · certification" },
+  { years: "2020 – 2023", title: "Bachelor of Commerce", short: "B.Com", org: "Mother Theresa Arts and Science College, Theni", note: "Business, accounting and economics: the analytical base I bring to every client brief.", tag: "Graduated", icon: "cap" },
+  { years: "2023 – 2025", title: "Master of Computer Applications", short: "MCA", org: "Karpagam Academy of Higher Education, Coimbatore", note: "Focused on full stack web development. Final project: AI that predicts health conditions from body language (CNN + LSTM).", tag: "CGPA 8.4", icon: "code" },
+  { years: "Certification", title: "Java Full Stack Development", short: "Java FS", org: "ExcelR, Bangalore", note: "Java, Spring Boot, React, SQL and REST APIs for end-to-end applications.", tag: "Java · Spring Boot", icon: "gear" },
 ];
 
 export const tools = [

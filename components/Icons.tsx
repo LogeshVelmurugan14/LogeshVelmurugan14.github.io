@@ -9,11 +9,12 @@ export const Mail = ({ className }: P) => (<svg className={className} aria-hidde
 export const Close = ({ className }: P) => (<svg className={className} aria-hidden width="18" height="18" viewBox="0 0 24 24" {...s}><path d="M6 6l12 12M18 6 6 18" /></svg>);
 
 /** Solid gold glyphs for the stat rows. */
-export function StatIcon({ name, className = "" }: { name: "briefcase" | "trophy" | "pin"; className?: string }) {
+export function StatIcon({ name, className = "" }: { name: "briefcase" | "trophy" | "pin" | "rocket"; className?: string }) {
   const d = {
     briefcase: "M9 4h6a2 2 0 0 1 2 2v1h3a2 2 0 0 1 2 2v3H2V9a2 2 0 0 1 2-2h3V6a2 2 0 0 1 2-2zm0 3h6V6H9zM2 13.5h8v1.5h4v-1.5h8V19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2z",
     trophy: "M7 3h10v2h3v3a4 4 0 0 1-4 4h-.3A5 5 0 0 1 13 14.9V17h3v4H8v-4h3v-2.1A5 5 0 0 1 8.3 12H8a4 4 0 0 1-4-4V5h3zm-1 4v1a2 2 0 0 0 1.4 1.9A6 6 0 0 1 7 8V7zm12 0v1c0 .7-.1 1.3-.4 1.9A2 2 0 0 0 19 8V7z",
     pin: "M12 2a7 7 0 0 1 7 7c0 5.2-7 13-7 13S5 14.2 5 9a7 7 0 0 1 7-7zm0 4.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z",
+    rocket: "M14.5 2.5c3 0 5.6.6 6.5 1.5.9.9 1.5 3.5 1.5 6.5-2.2 3.4-5.3 5.8-8.3 7.4l-.7 3.6-3.5-2.5-4.4-4.4L3.1 11l3.6-.7C8.3 7.3 10.9 4.4 14.5 2.5zM15 7a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM5.5 15.2l3.3 3.3c-1.1 1.4-3.3 2.1-5.5 2.2.1-2.2.8-4.4 2.2-5.5z",
   }[name];
   return (
     <svg aria-hidden viewBox="0 0 24 24" className={className} width="26" height="26">

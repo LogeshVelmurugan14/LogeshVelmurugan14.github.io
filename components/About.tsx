@@ -4,7 +4,6 @@ import { media, site } from "@/data/site";
 import { ArrowRight } from "./Icons";
 import { GoldStreaks, Tilt } from "./Decor";
 import Image from "next/image";
-import { StatRow } from "./Hero";
 
 export default function About() {
   const [more, setMore] = useState(false);
@@ -30,7 +29,6 @@ export default function About() {
               <p data-anim="fade" data-delay="0.15" className="mt-5 max-w-[32rem] leading-relaxed text-[var(--ivory)]/80">
                 I&apos;m Logesh Velmurugan, a passionate developer with a strong foundation in modern web technologies. I love turning ideas into scalable and beautiful digital products.
               </p>
-              <StatRow className="mt-8" baseDelay={0.25} />
               <div data-anim="fade" data-delay="0.45" className="mt-8">
                 <button type="button" onClick={() => setMore(!more)} aria-expanded={more} aria-controls="about-more" className="btn btn-line !min-h-[2.6rem] !text-[0.82rem]">
                   {more ? "Show Less" : "Know More About Me"} <ArrowRight />
