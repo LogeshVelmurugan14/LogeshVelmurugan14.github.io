@@ -2,19 +2,46 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
+/* ── Theme tokens. Components only use these variables, so both themes come from here. ── */
+:root, [data-scope="dark"] {
   color-scheme: dark;
   --bg: #000000;
-  --gold: #E3A847;
-  --gold-2: #F5C76B;
-  --ivory: #F5F0E8;
-  --muted: #B3ADA4;
+  --surface-1: rgba(28, 24, 18, .92);
+  --surface-2: rgba(14, 13, 11, .96);
+  --header-bg: rgba(8, 8, 8, .82);
+  --gold: #E3A847;        /* decorative gold */
+  --gold-2: #F5C76B;      /* gold used for text */
+  --ivory: #F5F0E8;       /* main text */
+  --muted: #B3ADA4;       /* secondary text */
+  --border: rgba(227, 168, 71, .26);
+  --border-strong: rgba(227, 168, 71, .55);
+  --glow: rgba(227, 168, 71, .18);
+  --grad-a: #F7D58B; --grad-b: #E3A847; --grad-c: #C98A2E;
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
 }
-html { background: var(--bg); scroll-padding-top: 80px; overflow-x: clip; }
+html[data-theme="light"] {
+  color-scheme: light;
+  --bg: #F6F1E8;
+  --surface-1: rgba(255, 255, 255, .92);
+  --surface-2: rgba(250, 246, 239, .96);
+  --header-bg: rgba(246, 241, 232, .85);
+  --gold: #C98A2E;
+  --gold-2: #8A5C12;
+  --ivory: #1C1813;
+  --muted: #5E574E;
+  --border: rgba(160, 112, 40, .28);
+  --border-strong: rgba(160, 112, 40, .6);
+  --glow: rgba(160, 112, 40, .12);
+  --grad-a: #B47A22; --grad-b: #9A6418; --grad-c: #7A4C0E;
+}
+/* sections that stay dark in both themes (character art and video live on black) */
+html[data-theme="light"] [data-scope="dark"] { color-scheme: dark; --bg: #000000; --surface-1: rgba(28,24,18,.92); --surface-2: rgba(14,13,11,.96); --gold: #E3A847; --gold-2: #F5C76B; --ivory: #F5F0E8; --muted: #B3ADA4; --border: rgba(227,168,71,.26); --border-strong: rgba(227,168,71,.55); --glow: rgba(227,168,71,.18); --grad-a: #F7D58B; --grad-b: #E3A847; --grad-c: #C98A2E; }
+[data-scope="dark"] { background: #000; color: var(--ivory); }
+
+html { background: var(--bg); scroll-padding-top: 80px; overflow-x: clip; transition: background-color .4s; }
 html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }
-body { background: var(--bg); color: var(--ivory); font-family: "Manrope Variable", system-ui, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: clip; }
+body { background: var(--bg); color: var(--ivory); font-family: "Manrope Variable", system-ui, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: clip; transition: background-color .4s, color .4s; }
 ::selection { background: var(--gold); color: #120c04; }
 
 @layer components {
@@ -23,37 +50,40 @@ body { background: var(--bg); color: var(--ivory); font-family: "Manrope Variabl
   @media (min-width: 768px) { .wrap { width: 85%; } }
   @media (min-width: 1024px) { .wrap { width: 80%; } }
 
-  .text-gold-grad { background: linear-gradient(100deg, #F7D58B 0%, #E3A847 45%, #C98A2E 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .text-gold-grad { background: linear-gradient(100deg, var(--grad-a) 0%, var(--grad-b) 45%, var(--grad-c) 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
   .h-section { font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; font-size: clamp(1.9rem, 3.1vw, 3rem); }
 
-  /* small badge pill: "◆ About Me" */
   .badge { display: inline-flex; align-items: center; gap: .45rem; padding: .35rem .8rem; border-radius: 999px; font-size: .78rem; font-weight: 600; color: var(--gold-2);
-    background: linear-gradient(180deg, rgba(227,168,71,.16), rgba(227,168,71,.06)); border: 1px solid rgba(227,168,71,.35); }
+    background: var(--glow); border: 1px solid var(--border); }
   .badge::before { content: ""; width: .42rem; height: .42rem; transform: rotate(45deg); background: var(--gold); border-radius: 1px; }
 
   .btn { position: relative; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; gap: .55rem; min-height: 2.9rem; padding: 0 1.4rem; border-radius: 999px; font-size: .9rem; font-weight: 700;
     transition: transform .3s var(--ease), box-shadow .3s var(--ease), background-color .3s, color .3s, border-color .3s; white-space: nowrap; }
   .btn:hover { transform: translateY(-2px); }
   .btn:active { transform: translateY(0) scale(.98); }
-  .btn-gold { color: #1b1205; background: linear-gradient(180deg, #F7D58B, #E3A847 55%, #C98A2E); box-shadow: 0 10px 30px -10px rgba(227,168,71,.7), inset 0 1px 0 rgba(255,255,255,.45); }
-  .btn-gold:hover { box-shadow: 0 16px 40px -10px rgba(227,168,71,.85), inset 0 1px 0 rgba(255,255,255,.5); }
-  .btn-line { color: var(--gold-2); border: 1px solid rgba(227,168,71,.7); background: rgba(10,10,10,.4); }
-  .btn-line:hover { background: rgba(227,168,71,.1); border-color: var(--gold-2); box-shadow: 0 0 0 4px rgba(227,168,71,.08); }
-  .btn::after { content: ""; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 35%, rgba(255,255,255,.35) 50%, transparent 65%); transform: translateX(-120%); transition: transform .8s var(--ease); pointer-events: none; }
+  .btn-gold { color: #1b1205; background: linear-gradient(180deg, #F7D58B, #E3A847 55%, #C98A2E); box-shadow: 0 6px 16px -10px rgba(201,138,46,.7), inset 0 1px 0 rgba(255,255,255,.45); }
+  .btn-gold:hover { box-shadow: 0 10px 22px -12px rgba(201,138,46,.85), inset 0 1px 0 rgba(255,255,255,.5); }
+  .btn-line { color: var(--gold-2); border: 1px solid var(--border-strong); background: transparent; }
+  .btn-line:hover { background: var(--glow); border-color: var(--gold); }
+  .btn::after { content: ""; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 35%, rgba(255,255,255,.3) 50%, transparent 65%); transform: translateX(-120%); transition: transform .8s var(--ease); pointer-events: none; }
   .btn:hover::after { transform: translateX(120%); }
   .btn .arr { transition: transform .3s var(--ease); }
   .btn:hover .arr { transform: translateX(4px); }
 
-  /* glowing gold-edged surfaces */
-  .card { position: relative; border-radius: 16px; background: linear-gradient(180deg, rgba(28,24,18,.92), rgba(14,13,11,.95)); border: 1px solid rgba(227,168,71,.28);
-    box-shadow: 0 0 0 1px rgba(0,0,0,.4), 0 20px 50px -30px rgba(227,168,71,.35), inset 0 1px 0 rgba(255,255,255,.05);
-    transition: border-color .35s var(--ease), box-shadow .35s var(--ease), transform .35s var(--ease); }
-  .card-hover:hover { border-color: rgba(245,199,107,.75); box-shadow: 0 0 0 1px rgba(227,168,71,.25), 0 25px 60px -25px rgba(227,168,71,.6), inset 0 1px 0 rgba(255,255,255,.08); }
-  .panel-lg { border-radius: 28px; background: radial-gradient(70% 90% at 15% 30%, rgba(227,168,71,.12), transparent 60%), linear-gradient(180deg, rgba(20,17,13,.95), rgba(10,10,10,.98));
-    border: 1px solid rgba(227,168,71,.35); box-shadow: 0 0 60px -20px rgba(227,168,71,.35), inset 0 1px 0 rgba(255,255,255,.05); }
+  /* surfaces: thin gold edge, very soft depth (no heavy glow) */
+  .card { position: relative; border-radius: 16px; background: linear-gradient(180deg, var(--surface-1), var(--surface-2)); border: 1px solid var(--border);
+    box-shadow: 0 8px 24px -18px rgba(0,0,0,.5); transition: border-color .35s var(--ease), box-shadow .35s var(--ease), transform .35s var(--ease); }
+  .card-hover:hover { border-color: var(--border-strong); box-shadow: 0 12px 28px -20px var(--gold); }
+  .panel-lg { border-radius: 28px; background: radial-gradient(70% 90% at 15% 30%, var(--glow), transparent 60%), linear-gradient(180deg, var(--surface-1), var(--surface-2));
+    border: 1px solid var(--border); box-shadow: 0 10px 30px -24px rgba(0,0,0,.6); }
 
-  /* art on pure black melts into the page */
+  /* art on pure black: blends into dark sections; sits on a dark "stage" panel in light mode */
   .blend { mix-blend-mode: lighten; }
+  .stage { border-radius: 24px; }
+  html[data-theme="light"] .stage { background: radial-gradient(60% 70% at 50% 55%, #1a140c, #050505 75%); padding: 4%; border: 1px solid var(--border); }
+  html[data-theme="light"] [data-scope="dark"] .stage { background: none; padding: 0; border: 0; }
+  /* white/ivory monochrome logos need to flip in light mode */
+  html[data-theme="light"] .icon-mono { filter: invert(1) brightness(.2); }
 
   .u-link { background: linear-gradient(var(--gold), var(--gold)) 0 100% / 0 1px no-repeat; transition: background-size .35s var(--ease), color .2s; }
   .u-link:hover { background-size: 100% 1px; color: var(--gold-2); }
@@ -61,9 +91,17 @@ body { background: var(--bg); color: var(--ivory); font-family: "Manrope Variabl
 
 @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
 .float { animation: float 6s ease-in-out infinite; }
-@keyframes spin { to { transform: rotate(360deg); } }
 
-:focus-visible { outline: 2px solid var(--gold-2); outline-offset: 3px; border-radius: 6px; }
+/* soft edges so art and video melt into the page */
+.feather { -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent), linear-gradient(180deg, transparent, #000 8%, #000 90%, transparent); -webkit-mask-composite: source-in; mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent), linear-gradient(180deg, transparent, #000 8%, #000 90%, transparent); mask-composite: intersect; }
+
+/* device screens slowly scroll through the full-page capture, then back */
+@keyframes screenScroll { 0%, 8% { transform: translateY(0); } 92%, 100% { transform: translateY(calc(-100% + var(--screen-h, 100%))); } }
+.screen-scroll { animation: screenScroll 30s ease-in-out infinite alternate; --screen-h: 100cqh; }
+.group\/screen { container-type: size; }
+.group\/screen:hover .screen-scroll { animation-play-state: paused; }
+
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 6px; }
 .skip { position: absolute; left: -9999px; }
 .skip:focus { left: 1rem; top: 1rem; z-index: 200; background: var(--gold); color: #120c04; padding: .5rem 1rem; border-radius: .5rem; }
 .no-scrollbar { scrollbar-width: none; } .no-scrollbar::-webkit-scrollbar { display: none; }
@@ -74,13 +112,3 @@ html.js [data-anim] { visibility: hidden; }
   html.js [data-anim] { visibility: visible !important; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
 }
-
-/* soft edges so art and video melt into the black page */
-.feather { -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent), linear-gradient(180deg, transparent, #000 8%, #000 90%, transparent); -webkit-mask-composite: source-in; mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent), linear-gradient(180deg, transparent, #000 8%, #000 90%, transparent); mask-composite: intersect; }
-
-/* device screens slowly scroll through the full-page capture, then back */
-@keyframes screenScroll { 0%, 8% { transform: translateY(0); } 92%, 100% { transform: translateY(calc(-100% + var(--screen-h, 100%))); } }
-.screen-scroll { animation: screenScroll 30s ease-in-out infinite alternate; }
-.group\/screen { container-type: size; }
-.screen-scroll { --screen-h: 100cqh; }
-.group\/screen:hover .screen-scroll { animation-play-state: paused; }

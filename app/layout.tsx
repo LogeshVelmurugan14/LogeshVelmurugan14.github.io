@@ -13,10 +13,10 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
 };
 
-export const viewport: Viewport = { themeColor: "#000000" };
+export const viewport: Viewport = { themeColor: [{ media: "(prefers-color-scheme: light)", color: "#F6F1E8" }, { media: "(prefers-color-scheme: dark)", color: "#000000" }] };
 
 // Hide animated elements only when JS runs; reveal everything if animations haven't started after 4s.
-const boot = `document.documentElement.classList.add('js');setTimeout(function(){if(!window.__animReady)document.documentElement.classList.remove('js')},4000);`;
+const boot = `(function(){var d=document.documentElement;var t;try{t=localStorage.getItem("lv-theme")}catch(e){}if(t!=="light"&&t!=="dark"){t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"}d.dataset.theme=t})();document.documentElement.classList.add("js");setTimeout(function(){if(!window.__animReady)document.documentElement.classList.remove('js')},4000);`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

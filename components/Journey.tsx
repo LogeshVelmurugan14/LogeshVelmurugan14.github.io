@@ -12,15 +12,15 @@ export default function Journey() {
           <span data-anim="fade" className="badge">My Professional Journey</span>
           <h2 id="journey-title" data-anim="heading" className="h-section mt-4">Growing, Learning, Building.</h2>
           <p data-anim="fade" data-delay="0.15" className="mt-3 text-[var(--ivory)]/75">A timeline of my career and achievements.</p>
-          <div data-anim="image" data-delay="0.2" data-parallax="-25" className="mt-6 w-[min(100%,520px)]">
+          <div data-anim="image" data-delay="0.2" data-parallax="-25" className="stage mt-6 w-[min(100%,520px)]">
             <Image src={media.chart} alt="Golden bars rising with an upward arrow" width={1536} height={1024} sizes="(min-width: 1024px) 34vw, 90vw" className="feather h-auto w-full" />
           </div>
         </div>
         <ol className="relative space-y-10 pl-12">
-          <span aria-hidden data-anim="line" className="absolute bottom-3 left-[13px] top-3 w-[2px] rounded-full bg-gradient-to-b from-[#F5C76B] via-[#E3A847] to-[#E3A847]/15 shadow-[0_0_12px_rgba(227,168,71,.6)]" />
+          <span aria-hidden data-anim="line" className="absolute bottom-3 left-[13px] top-3 w-[2px] rounded-full bg-gradient-to-b from-[#F5C76B] via-[#E3A847] to-[#E3A847]/15" />
           {journey.map((j, i) => (
             <li key={j.title} data-anim="right" data-delay={(0.15 + i * 0.18).toFixed(2)} className="relative">
-              <span aria-hidden className="absolute -left-12 top-0.5 grid h-7 w-7 place-items-center rounded-full bg-[radial-gradient(circle,#F7D58B,#C98A2E)] shadow-[0_0_18px_rgba(227,168,71,.9)]">
+              <span aria-hidden className="absolute -left-12 top-0.5 grid h-7 w-7 place-items-center rounded-full bg-[radial-gradient(circle,#F7D58B,#C98A2E)] shadow-[0_0_8px_rgba(227,168,71,.35)]">
                 <span className="h-2.5 w-2.5 rounded-full bg-[#1b1205]" />
               </span>
               <p className="text-[0.85rem] text-[var(--muted)]">{j.period}</p>

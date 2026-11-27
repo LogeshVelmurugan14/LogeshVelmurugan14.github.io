@@ -6,6 +6,7 @@ import { getLenis, scrollToId } from "@/lib/lenis";
 import { isReduced } from "@/lib/motion";
 import { ArrowRight } from "./Icons";
 import { openContact } from "./ContactModal";
+import ThemeToggle from "./ThemeToggle";
 
 export const Logo = ({ className = "" }: { className?: string }) => (
   <span className={`text-gold-grad font-extrabold tracking-[-0.06em] ${className}`}>LV<sup className="ml-0.5 align-super text-[0.45em]">®</sup></span>
@@ -50,7 +51,7 @@ export default function Header() {
   const go = (id: string) => (e: React.MouseEvent) => { e.preventDefault(); setOpen(false); scrollToId(id); };
 
   return (
-    <header ref={root} className={`fixed inset-x-0 top-0 z-50 transition-[background-color,border-color] duration-500 ${scrolled || open ? "border-b border-[rgba(227,168,71,.15)] bg-[rgba(10,10,10,.82)] backdrop-blur-xl" : "border-b border-transparent"}`}>
+    <header ref={root} className={`fixed inset-x-0 top-0 z-50 transition-[background-color,border-color] duration-500 ${scrolled || open ? "border-b border-[var(--border)] bg-[var(--header-bg)] backdrop-blur-xl" : "border-b border-transparent [html[data-theme=light]_&]:bg-[var(--header-bg)] [html[data-theme=light]_&]:backdrop-blur-xl"}`}>
       <div className="wrap flex h-[72px] items-center justify-between gap-6">
         <a href="#home" onClick={go("home")} aria-label="Logesh Velmurugan, home"><Logo className="text-[1.75rem]" /></a>
         <nav aria-label="Primary" className="hidden lg:block">
@@ -60,26 +61,29 @@ export default function Header() {
                 <a href={`#${n.id}`} onClick={go(n.id)} aria-current={active === n.id ? "location" : undefined}
                   className={`group relative block py-2 font-medium transition-colors duration-300 ${active === n.id ? "text-[var(--gold-2)]" : "text-[var(--ivory)]/85 hover:text-[var(--ivory)]"}`}>
                   {n.label}
-                  <span aria-hidden className={`absolute -bottom-0.5 left-1/2 h-[2px] w-full -translate-x-1/2 rounded-full bg-[var(--gold)] shadow-[0_0_10px_rgba(227,168,71,.9)] transition-transform duration-500 ${active === n.id ? "scale-x-100" : "scale-x-0 group-hover:scale-x-50"}`} />
+                  <span aria-hidden className={`absolute -bottom-0.5 left-1/2 h-[2px] w-full -translate-x-1/2 rounded-full bg-[var(--gold)] transition-transform duration-500 ${active === n.id ? "scale-x-100" : "scale-x-0 group-hover:scale-x-50"}`} />
                 </a>
               </li>
             ))}
           </ul>
         </nav>
-        <button type="button" onClick={openContact} className="btn btn-line max-lg:!hidden !min-h-[2.4rem] !text-[0.82rem]">Let&apos;s Connect <ArrowRight /></button>
+        <div className="flex items-center gap-3">
+          <ThemeToggle />
+          <button type="button" onClick={openContact} className="btn btn-line max-lg:!hidden !min-h-[2.4rem] !text-[0.82rem]">Let&apos;s Connect <ArrowRight /></button>
         <button ref={toggle} type="button" onClick={() => setOpen(!open)} aria-expanded={open} aria-controls="mobile-menu" aria-label={open ? "Close menu" : "Open menu"}
-          className="grid h-11 w-11 place-items-center rounded-full border border-[rgba(227,168,71,.5)] lg:hidden">
+          className="grid h-11 w-11 place-items-center rounded-full border border-[var(--border-strong)] lg:hidden">
           <span aria-hidden className="relative block h-2.5 w-5">
             <span className={`absolute left-0 h-[1.5px] w-5 bg-[var(--ivory)] transition-transform duration-300 ${open ? "top-1 rotate-45" : "top-0"}`} />
             <span className={`absolute left-0 h-[1.5px] w-5 bg-[var(--ivory)] transition-transform duration-300 ${open ? "top-1 -rotate-45" : "top-2"}`} />
           </span>
         </button>
+        </div>
       </div>
       <div id="mobile-menu" ref={menu} hidden={!open} className="h-[calc(100dvh-72px)] overflow-y-auto bg-[var(--bg)] lg:hidden">
         <nav aria-label="Mobile" className="wrap py-6">
           <ul>
             {nav.map((n) => (
-              <li key={n.id} className="border-b border-[rgba(227,168,71,.12)]">
+              <li key={n.id} className="border-b border-[var(--border)]">
                 <a href={`#${n.id}`} onClick={go(n.id)} className={`flex items-center justify-between py-4 text-2xl font-bold ${active === n.id ? "text-gold-grad" : ""}`}>{n.label}<ArrowRight /></a>
               </li>
             ))}

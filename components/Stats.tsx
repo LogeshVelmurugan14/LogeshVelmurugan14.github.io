@@ -13,8 +13,8 @@ export default function Stats() {
             <div key={s.label} data-anim="card" data-delay={(0.1 * i).toFixed(2)}>
               <Tilt max={8}>
                 <div className="card card-hover group flex h-full flex-col items-start gap-4 overflow-hidden p-5 md:flex-row md:items-center md:p-6">
-                  <span aria-hidden className="pointer-events-none absolute -right-10 -top-10 h-28 w-28 rounded-full bg-[radial-gradient(circle,rgba(227,168,71,.25),transparent_70%)] transition-transform duration-700 group-hover:scale-150" />
-                  <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl border border-[rgba(227,168,71,.35)] bg-[rgba(227,168,71,.08)] shadow-[0_0_24px_-6px_rgba(227,168,71,.6)]">
+                  <span aria-hidden className="pointer-events-none absolute -right-10 -top-10 h-28 w-28 rounded-full bg-[radial-gradient(circle,var(--glow),transparent_70%)] transition-transform duration-700 group-hover:scale-150" />
+                  <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl border border-[var(--border)] bg-[var(--glow)]">
                     <StatIcon name={s.icon} />
                   </span>
                   <div className="relative flex flex-col-reverse">

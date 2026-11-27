@@ -12,7 +12,7 @@ export default function Build() {
         <div data-anim="card" className="panel-lg relative overflow-hidden">
           <GoldStreaks variant={2} className="inset-x-0 top-0 h-full w-full opacity-50" />
           <div className="relative grid items-center gap-8 p-6 md:p-10 lg:grid-cols-[1fr_1.15fr] lg:gap-10">
-            <div data-anim="image" className="float">
+            <div data-anim="image" className="stage float">
               <Image src={media.devices} alt="Floating screens: a dashboard, websites and a tablet showing a code symbol" width={1536} height={1024} sizes="(min-width: 1024px) 36vw, 90vw" className="feather h-auto w-full" />
             </div>
             <div>
@@ -21,7 +21,7 @@ export default function Build() {
               <p data-anim="fade" data-delay="0.15" className="mt-3 max-w-[30rem] leading-relaxed text-[var(--ivory)]/75">From idea to launch — I can build powerful, scalable and modern solutions.</p>
               <ul className="mt-6 grid gap-x-6 gap-y-3 sm:grid-cols-2">
                 {services.map((s, i) => (
-                  <li key={s} data-anim="left" data-delay={(0.2 + i * 0.07).toFixed(2)} className="flex items-center gap-3 text-[0.92rem]"><Check className="shrink-0 drop-shadow-[0_0_8px_rgba(227,168,71,.6)]" />{s}</li>
+                  <li key={s} data-anim="left" data-delay={(0.2 + i * 0.07).toFixed(2)} className="flex items-center gap-3 text-[0.92rem]"><Check className="shrink-0" />{s}</li>
                 ))}
               </ul>
               <div data-anim="pop" data-delay="0.6" className="mt-8 flex justify-end">

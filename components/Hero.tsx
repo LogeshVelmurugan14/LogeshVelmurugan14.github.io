@@ -7,9 +7,9 @@ import { openContact } from "./ContactModal";
 
 export default function Hero() {
   return (
-    <section id="home" aria-labelledby="hero-title" className="relative overflow-hidden pt-[72px]">
-      <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(45%_65%_at_74%_50%,rgba(227,168,71,.16),transparent_70%)]" />
-      <GoldStreaks variant={0} className="bottom-0 right-0 h-[70%] w-[75%] opacity-70" />
+    <section id="home" data-scope="dark" aria-labelledby="hero-title" className="relative overflow-hidden pt-[72px]">
+      <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(40%_50%_at_20%_45%,rgba(227,168,71,.08),transparent_70%)]" />
+      <GoldStreaks variant={0} className="bottom-0 left-0 h-[45%] w-[60%] opacity-50" />
 
       <div className="wrap relative grid items-center gap-2 lg:min-h-[min(calc(100svh-72px),860px)] lg:grid-cols-[1fr_1.05fr]">
         <div className="relative z-10 order-2 pb-12 lg:order-1 lg:pb-0">

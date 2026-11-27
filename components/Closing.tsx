@@ -8,7 +8,7 @@ import { openContact } from "./ContactModal";
 /** Closing call to action with the full-body character. If media.ctaVideo is set, it plays in place of the still. */
 export default function Closing() {
   return (
-    <section aria-labelledby="closing-title" className="relative overflow-hidden pt-10 md:pt-16">
+    <section data-scope="dark" aria-labelledby="closing-title" className="relative overflow-hidden pt-10 md:pt-16">
       <GoldStreaks variant={2} className="inset-x-0 top-[10%] h-[70%] w-full opacity-60" />
       <div className="wrap relative grid items-end gap-6 lg:grid-cols-[1.2fr_1fr]">
         <div className="pb-10 lg:pb-24">
@@ -23,13 +23,13 @@ export default function Closing() {
           </div>
         </div>
         <div className="relative mx-auto h-[70svh] max-h-[720px] w-full">
-          <div aria-hidden className="absolute inset-x-0 bottom-0 h-[70%] bg-[radial-gradient(50%_60%_at_50%_70%,rgba(227,168,71,.3),transparent_70%)]" />
-          <div aria-hidden className="absolute bottom-[3%] left-1/2 h-[10%] w-[70%] -translate-x-1/2 rounded-[50%] border-2 border-[rgba(245,199,107,.7)] shadow-[0_0_30px_rgba(227,168,71,.8)]" />
           <div data-anim="image" className="absolute inset-0">
             {media.ctaVideo
-              ? <video src={media.ctaVideo} muted loop playsInline autoPlay aria-hidden className="blend feather absolute bottom-0 left-1/2 h-full w-auto max-w-none -translate-x-1/2 [filter:contrast(1.15)_brightness(0.95)]" />
-              : <Image src={media.standing} alt="Logesh Velmurugan, illustrated, standing with hands in pockets" width={941} height={1672} sizes="(min-width: 1024px) 30vw, 70vw" className="blend feather absolute bottom-0 left-1/2 h-full w-auto max-w-none -translate-x-1/2" />}
+              ? <video src={media.ctaVideo} muted loop playsInline autoPlay aria-hidden className="feather absolute bottom-0 left-1/2 h-full w-auto max-w-none -translate-x-1/2 [filter:contrast(1.22)_brightness(0.93)]" />
+              : <Image src={media.standing} alt="Logesh Velmurugan, illustrated, standing with hands in pockets" width={941} height={1672} sizes="(min-width: 1024px) 30vw, 70vw" className="feather absolute bottom-0 left-1/2 h-full w-auto max-w-none -translate-x-1/2" />}
           </div>
+          {/* glowing floor ring (drawn as light on top, so the video never hides it) */}
+          <div aria-hidden className="pointer-events-none absolute bottom-[3%] left-1/2 h-[10%] w-[70%] -translate-x-1/2 rounded-[50%] border-2 border-[rgba(245,199,107,.75)] bg-[radial-gradient(closest-side,rgba(227,168,71,.28),transparent)] shadow-[0_0_18px_rgba(227,168,71,.55),inset_0_0_14px_rgba(227,168,71,.35)] mix-blend-screen" />
         </div>
       </div>
     </section>

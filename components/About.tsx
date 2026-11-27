@@ -16,7 +16,7 @@ export default function About() {
             {/* portrait in a tilted glass frame */}
             <div data-anim="left" className="[perspective:1200px]">
               <Tilt max={10}>
-                <div className="relative overflow-hidden rounded-[22px] border border-[rgba(227,168,71,.45)] bg-[linear-gradient(145deg,rgba(255,255,255,.06),rgba(255,255,255,0)_40%)] shadow-[0_0_50px_-15px_rgba(227,168,71,.55)] [transform:rotateY(10deg)_rotateZ(-2deg)]">
+                <div className="stage relative overflow-hidden rounded-[22px] border border-[var(--border-strong)] bg-[linear-gradient(145deg,rgba(255,255,255,.06),rgba(255,255,255,0)_40%)] shadow-[0_10px_30px_-20px_rgba(0,0,0,.6)] [transform:rotateY(10deg)_rotateZ(-2deg)]">
                   <div aria-hidden className="absolute inset-0 bg-[radial-gradient(60%_60%_at_30%_20%,rgba(227,168,71,.18),transparent_70%)]" />
                   <Image src={media.about} alt="Logesh Velmurugan, illustrated, arms crossed and smiling" width={1199} height={1312} sizes="(min-width: 1024px) 34vw, 80vw" className="feather mx-auto h-auto w-[88%] pt-4" />
                 </div>

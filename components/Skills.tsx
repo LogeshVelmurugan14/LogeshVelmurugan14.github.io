@@ -17,7 +17,7 @@ export default function Skills() {
               <li key={t.name} data-anim="card" data-delay={(0.05 * i).toFixed(2)}>
                 <Tilt max={12}>
                   <div className="card card-hover group flex aspect-[1.18] flex-col items-center justify-center gap-2.5 px-2">
-                    <Image src={`/icons/${t.icon}.svg`} alt="" width={34} height={34} className="h-[34px] w-[34px] drop-shadow-[0_0_12px_rgba(227,168,71,.25)] transition-transform duration-500 group-hover:-translate-y-1 group-hover:scale-110" />
+                    <Image src={`/icons/${t.icon}.svg`} alt="" width={34} height={34} className={`h-[34px] w-[34px] ${t.icon === "nextdotjs" ? "icon-mono" : ""} transition-transform duration-500 group-hover:-translate-y-1 group-hover:scale-110`} />
                     <span className="text-center text-[0.8rem] font-semibold">{t.name}</span>
                   </div>
                 </Tilt>
@@ -27,7 +27,7 @@ export default function Skills() {
         </div>
         <div className="relative mx-auto w-[min(100%,440px)]">
           <Orbit className="bottom-[4%] left-1/2 w-[118%] -translate-x-1/2" />
-          <div data-anim="image" data-parallax="-30" className="float relative [animation-delay:-2s]">
+          <div data-anim="image" data-parallax="-30" className="stage float relative [animation-delay:-2s]">
             <Image src={media.laptop} alt="Open laptop with a glowing gold screen" width={1312} height={1199} sizes="(min-width: 1024px) 28vw, 80vw" className="feather h-auto w-full" />
           </div>
         </div>

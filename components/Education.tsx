@@ -21,17 +21,17 @@ export default function Education() {
           <p data-anim="fade" data-delay="0.15" className="mt-4 max-w-md leading-relaxed text-[var(--ivory)]/75">Building a strong foundation for a successful career: from commerce to computer applications to full stack engineering.</p>
           <div className="relative mx-auto mt-10 w-[min(100%,440px)] lg:mx-0">
             <Orbit className="bottom-[2%] left-1/2 w-[118%] -translate-x-1/2" />
-            <div data-anim="image" data-delay="0.2" data-parallax="-35" className="float relative">
+            <div data-anim="image" data-delay="0.2" data-parallax="-35" className="stage float relative">
               <Image src={media.books} alt="Stacked books with a graduation cap" width={1312} height={1199} sizes="(min-width: 1024px) 30vw, 80vw" className="feather h-auto w-full" />
             </div>
           </div>
         </div>
 
         <ol className="relative space-y-6 pl-10 md:pl-14">
-          <span aria-hidden data-anim="line" className="absolute bottom-6 left-[15px] top-6 w-[2px] rounded-full bg-gradient-to-b from-[#F5C76B] via-[#E3A847] to-[#E3A847]/10 shadow-[0_0_14px_rgba(227,168,71,.7)] md:left-[23px]" />
+          <span aria-hidden data-anim="line" className="absolute bottom-6 left-[15px] top-6 w-[2px] rounded-full bg-gradient-to-b from-[#F5C76B] via-[#E3A847] to-[#E3A847]/10 md:left-[23px]" />
           {education.map((e, i) => (
             <li key={e.title} className="relative" data-anim="card" data-delay={(0.15 * i).toFixed(2)}>
-              <span aria-hidden className="absolute -left-10 top-7 grid h-8 w-8 place-items-center rounded-full bg-[radial-gradient(circle,#F7D58B,#C98A2E)] shadow-[0_0_20px_rgba(227,168,71,.9)] md:-left-14 md:h-12 md:w-12">
+              <span aria-hidden className="absolute -left-10 top-7 grid h-8 w-8 place-items-center rounded-full bg-[radial-gradient(circle,#F7D58B,#C98A2E)] shadow-[0_0_8px_rgba(227,168,71,.35)] md:-left-14 md:h-12 md:w-12">
                 <svg viewBox="0 0 24 24" className="h-4 w-4 md:h-6 md:w-6" fill="#1b1205"><path d={glyph[e.icon]} fillRule="evenodd" /></svg>
               </span>
               <Tilt max={5}>
@@ -39,7 +39,7 @@ export default function Education() {
                   <span aria-hidden className="pointer-events-none absolute -right-4 -top-6 select-none text-[6.5rem] font-extrabold leading-none tracking-[-0.06em] text-[rgba(227,168,71,.07)] transition-colors duration-500 group-hover:text-[rgba(227,168,71,.14)]">{e.short}</span>
                   <div className="relative flex flex-wrap items-center justify-between gap-3">
                     <span className="text-[0.8rem] font-bold uppercase tracking-[0.14em] text-[var(--gold-2)]">{e.years}</span>
-                    <span className="rounded-full border border-[rgba(227,168,71,.4)] bg-[rgba(227,168,71,.1)] px-3 py-1 text-[0.72rem] font-semibold text-[var(--gold-2)]">{e.tag}</span>
+                    <span className="rounded-full border border-[var(--border-strong)] bg-[var(--glow)] px-3 py-1 text-[0.72rem] font-semibold text-[var(--gold-2)]">{e.tag}</span>
                   </div>
                   <h3 className="relative mt-3 text-[1.3rem] font-extrabold tracking-[-0.02em] md:text-[1.45rem]">{e.title}</h3>
                   <p className="relative mt-1 text-[0.9rem] text-[var(--ivory)]/70">{e.org}</p>

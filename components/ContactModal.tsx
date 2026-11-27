@@ -78,13 +78,13 @@ export default function ContactModal() {
   }
 
   if (!open) return null;
-  const field = (k: keyof Fields) => `w-full rounded-xl border bg-[rgba(10,10,10,.7)] px-4 py-3 text-sm outline-none transition-colors focus:border-[var(--gold-2)] placeholder:text-[var(--muted)]/70 ${errors[k] ? "border-[#E8A3A3]" : "border-[rgba(227,168,71,.3)]"}`;
+  const field = (k: keyof Fields) => `w-full rounded-xl border bg-[var(--surface-2)] px-4 py-3 text-sm outline-none transition-colors focus:border-[var(--gold-2)] placeholder:text-[var(--muted)]/70 ${errors[k] ? "border-[#E8A3A3]" : "border-[rgba(227,168,71,.3)]"}`;
   const mailto = `mailto:${site.email}?subject=${encodeURIComponent("Portfolio enquiry")}&body=${encodeURIComponent(f.message)}`;
 
   return createPortal(
     <div className="fixed inset-0 z-[100] grid place-items-center bg-black/70 p-4 backdrop-blur-sm" onMouseDown={(e) => { if (e.target === e.currentTarget) setOpen(false); }}>
       <div ref={dialog} role="dialog" aria-modal="true" aria-labelledby="contact-title" className="panel-lg relative w-full max-w-lg p-6 md:p-8">
-        <button type="button" onClick={() => setOpen(false)} aria-label="Close" className="absolute right-4 top-4 grid h-9 w-9 place-items-center rounded-full border border-[rgba(227,168,71,.35)] text-[var(--ivory)] hover:bg-[rgba(227,168,71,.12)]"><Close /></button>
+        <button type="button" onClick={() => setOpen(false)} aria-label="Close" className="absolute right-4 top-4 grid h-9 w-9 place-items-center rounded-full border border-[var(--border)] text-[var(--ivory)] hover:bg-[var(--glow)]"><Close /></button>
         <span className="badge">Contact</span>
         <h2 id="contact-title" className="mt-3 text-2xl font-extrabold tracking-tight">Let&apos;s create something <span className="text-gold-grad">amazing together.</span></h2>
         <form name="contact" onSubmit={submit} noValidate className="mt-6 space-y-4">
