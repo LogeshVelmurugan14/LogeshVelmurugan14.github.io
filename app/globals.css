@@ -114,6 +114,6 @@ html.js [data-anim] { visibility: hidden; }
 }
 
 /* closing character: legs dissolve into the floor ring (long fade at the bottom) */
-.feather-floor { -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent), linear-gradient(180deg, transparent, #000 8%, #000 78%, transparent 99%); -webkit-mask-composite: source-in; mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent), linear-gradient(180deg, transparent, #000 8%, #000 78%, transparent 99%); mask-composite: intersect; }
+.feather-floor { -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent), linear-gradient(180deg, transparent, #000 8%, #000 95%, transparent 100%); -webkit-mask-composite: source-in; mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent), linear-gradient(180deg, transparent, #000 8%, #000 95%, transparent 100%); mask-composite: intersect; }
 
 @keyframes marquee { to { transform: translateX(-50%); } }
