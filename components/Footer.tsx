@@ -1,43 +1,35 @@
 "use client";
-import { nav, site } from "@/data/site";
-import { scrollToId } from "@/lib/lenis";
+import Image from "next/image";
+import { site } from "@/data/site";
+import { Logo } from "./Header";
+import { ArrowRight, Mail } from "./Icons";
+import { openContact } from "./ContactModal";
+
+const socials = [
+  { label: "LinkedIn", href: site.linkedin, icon: <Image src="/icons/linkedin.svg" alt="" width={18} height={18} /> },
+  { label: "GitHub", href: site.github, icon: <Image src="/icons/github.svg" alt="" width={18} height={18} /> },
+  { label: `Email ${site.email}`, href: `mailto:${site.email}`, icon: <Mail /> },
+];
 
 export default function Footer() {
-  const go = (id: string) => (e: React.MouseEvent) => { e.preventDefault(); scrollToId(id); };
   return (
-    <footer className="border-t border-line">
-      <div className="wrap py-16 md:py-20">
-        <a href={`mailto:${site.email}`} className="group inline-block">
-          <span className="eyebrow block mb-4">Start a conversation</span>
-          <span className="block text-[clamp(2.2rem,7cqi,6rem)] font-extrabold tracking-[-0.05em] leading-[0.95]">
-            Let&apos;s work together<span className="inline-block text-accent transition-transform duration-300 group-hover:translate-x-2" aria-hidden> →</span>
-          </span>
-        </a>
-
-        <div className="mt-14 grid gap-10 border-t border-line pt-10 sm:grid-cols-2 lg:grid-cols-4">
-          <div>
-            <p className="font-extrabold tracking-tight">Logesh Velmurugan</p>
-            <p className="mt-2 text-sm text-muted">{site.role}<br />{site.location}</p>
-          </div>
-          <nav aria-label="Footer">
-            <p className="eyebrow mb-4">Sections</p>
-            <ul className="space-y-2 text-sm">
-              {nav.map((n) => <li key={n.id}><a href={`#${n.id}`} onClick={go(n.id)} className="link">{n.label}</a></li>)}
-            </ul>
-          </nav>
-          <div>
-            <p className="eyebrow mb-4">Elsewhere</p>
-            <ul className="space-y-2 text-sm">
-              <li><a className="link" href={site.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></li>
-              <li><a className="link" href={site.github} target="_blank" rel="noopener noreferrer">GitHub ↗</a></li>
-              <li><a className="link" href={site.resume} download>Résumé (PDF) ↓</a></li>
-            </ul>
-          </div>
-          <div className="flex flex-col justify-between gap-6 lg:items-end">
-            <a href="#top" onClick={go("top")} className="btn btn-outline !min-h-[2.6rem] self-start lg:self-end">Back to top ↑</a>
-            <p className="text-xs text-muted">© {new Date().getFullYear()} {site.name}. Built with Next.js and GSAP.</p>
-          </div>
+    <footer id="contact" className="relative mt-8 border-t border-[rgba(227,168,71,.18)] bg-[linear-gradient(180deg,rgba(227,168,71,.05),transparent_40%)]">
+      <div className="wrap flex flex-col gap-8 py-12 md:flex-row md:items-center md:justify-between">
+        <div data-anim="left" className="flex items-center gap-5">
+          <Logo className="text-[2.6rem]" />
+          <p className="text-[0.95rem] text-[var(--gold-2)]">Let&apos;s create something amazing together.</p>
         </div>
+        <div data-anim="right" className="flex flex-wrap items-center gap-3">
+          {socials.map((s) => (
+            <a key={s.label} href={s.href} aria-label={s.label} {...(s.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+              className="grid h-11 w-11 place-items-center rounded-full border border-[rgba(227,168,71,.35)] text-[var(--ivory)] transition-all duration-300 hover:-translate-y-1 hover:border-[var(--gold-2)] hover:shadow-[0_0_18px_rgba(227,168,71,.45)]">{s.icon}</a>
+          ))}
+          <button type="button" onClick={openContact} className="btn btn-line ml-2">Contact Me <ArrowRight /></button>
+        </div>
+      </div>
+      <div className="wrap flex flex-col gap-2 border-t border-[rgba(227,168,71,.12)] py-5 text-xs text-[var(--muted)] sm:flex-row sm:justify-between">
+        <p>© {new Date().getFullYear()} Logesh Velmurugan. All rights reserved.</p>
+        <a href={site.resume} download className="u-link w-fit">Download Résumé</a>
       </div>
     </footer>
   );

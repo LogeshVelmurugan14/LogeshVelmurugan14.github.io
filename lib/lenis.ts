@@ -10,8 +10,7 @@ const HEADER = 72;
 export function scrollToId(id: string) {
   const el = document.getElementById(id);
   if (!el) return;
-  const offset = id === "top" ? 0 : -HEADER + 1;
-  if (instance) instance.scrollTo(el, { offset, duration: 1.4 });
+  const offset = id === "home" ? 0 : -HEADER + 1;
+  if (instance) instance.scrollTo(el, { offset, duration: 1.5 });
   else window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY + offset, behavior: "smooth" });
-  history.replaceState(null, "", id === "top" ? location.pathname : `#${id}`);
 }

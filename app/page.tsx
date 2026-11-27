@@ -6,7 +6,7 @@ export default function Home() {
     "@context": "https://schema.org",
     "@type": "Person",
     name: site.name,
-    jobTitle: "Web Developer",
+    jobTitle: "Creative Developer",
     worksFor: { "@type": "Organization", name: "Weone Digital" },
     url: site.url,
     sameAs: [site.linkedin, site.github],

@@ -1,13 +1,16 @@
 "use client";
 import SmoothScroll from "./SmoothScroll";
+import Anim from "./Anim";
 import Header from "./Header";
+import Hero from "./Hero";
+import About from "./About";
+import Education from "./Education";
+import Skills from "./Skills";
+import Projects from "./Projects";
+import Build from "./Build";
+import Journey from "./Journey";
 import Footer from "./Footer";
-import Hero from "./sections/Hero";
-import Work from "./sections/Work";
-import About from "./sections/About";
-import Expertise from "./sections/Expertise";
-import Experience from "./sections/Experience";
-import Contact from "./sections/Contact";
+import ContactModal from "./ContactModal";
 
 export default function Portfolio() {
   return (
@@ -16,13 +19,16 @@ export default function Portfolio() {
       <Header />
       <main id="main">
         <Hero />
-        <Work />
         <About />
-        <Expertise />
-        <Experience />
-        <Contact />
+        <Education />
+        <Skills />
+        <Projects />
+        <Build />
+        <Journey />
       </main>
       <Footer />
+      <ContactModal />
+      <Anim />
     </>
   );
 }

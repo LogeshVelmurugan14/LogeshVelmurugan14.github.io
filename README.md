@@ -1,35 +1,25 @@
 # Logesh Velmurugan — Portfolio
 
-Next.js 15 (App Router) · TypeScript · Tailwind CSS · GSAP · Lenis. Editorial dark design with one amber accent.
+Next.js 15 · TypeScript · Tailwind CSS · GSAP (ScrollTrigger + SplitText) · Lenis smooth scroll.
+Layout follows `design/portfolio-design.png`.
 
 ```bash
 npm install
 npm run dev                  # http://localhost:3000
-npm run build && npm start   # production check
-npm run lint                 # type-check
+npm run build && npm start   # production
 ```
 
-## Layout rules
-- Container (`.wrap` in `app/globals.css`): **80%** width on desktop (≥1024px), **85%** on tablet (768–1023px), **90%** on mobile.
-- Colour tokens live in `tailwind.config.ts` and `:root` in `globals.css` (`bg`, `surface`, `paper`, `muted`, `accent`).
-
-## Content
+## Where things are
 | What | File |
 |---|---|
-| Name, role, links, facts, services, nav | `data/site.ts` |
-| Featured projects, recent work table, research project, client logos | `data/projects.ts` |
-| Work history & education | `data/experience.ts` |
-| Skill groups | `data/skills.ts` |
+| Text, stats, education, tools, services, journey | `data/site.ts` |
+| Projects (cards + details) | `data/projects.ts` |
+| Character art, object art, videos | `public/media/` (replace a file with the same name to update it) |
+| Sections | `components/Hero.tsx`, `About.tsx`, `Education.tsx`, `Skills.tsx`, `Projects.tsx`, `Build.tsx`, `Journey.tsx`, `Footer.tsx` |
+| Animations | `components/Anim.tsx` — add `data-anim="heading|fade|card|image|left|right|line|pop|draw|count"` to any element |
 
-Sources: the résumé (`public/resume`) and the 2025–26 Weone Digital annual performance report. Screenshots in `public/projects` were captured from the live sites.
-
-**Add a featured project:** add an object to `projects` in `data/projects.ts` (pick a `layout`: `wide`, `split`, `split-reverse` or `stacked`) and add `<slug>-full.jpg` (1440px wide full-page capture, ~2600px tall) and `<slug>-mobile.jpg` (390×844) to `public/projects/`. Hovering a preview scrolls through the full-page screenshot.
+## Hero video
+`hero-intro.mp4` (walk in, sit) plays once, then `hero-loop.mp4` (seated) loops. If a browser can't play video, or reduced motion is on, the still `hero-character.webp` shows instead.
 
 ## Contact form
-Submission order:
-1. `NEXT_PUBLIC_FORM_ENDPOINT` set (Formspree, or Web3Forms + `NEXT_PUBLIC_FORM_ACCESS_KEY`) → JSON POST there.
-2. Deployed on **Netlify** → Netlify Forms (form definition in `public/__forms.html`). Enable form notifications in Netlify → Forms to receive emails.
-3. Neither (e.g. local dev) → the form validates, says honestly that nothing was sent, and offers a pre-filled email link.
-
-## Deploy (Netlify)
-Import the repo; build command `npm run build` (in `netlify.toml`). Set `NEXT_PUBLIC_SITE_URL` to the final URL for SEO/OG tags. Replace `public/og.png` (1200×630) with a real preview image.
+Opens from "Let's Connect" / "Contact Me". Sends through `NEXT_PUBLIC_FORM_ENDPOINT` (Formspree / Web3Forms) if set, or Netlify Forms when deployed on Netlify (`public/__forms.html`). Otherwise it says nothing was sent and offers email.

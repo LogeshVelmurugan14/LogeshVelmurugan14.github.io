@@ -1,109 +1,93 @@
-// Featured client work. Screenshots in /public/projects were captured from the live sites.
-// To add a project: add an object and drop <slug>-full.jpg (1440 wide, full page) and <slug>-mobile.jpg (390×844) into /public/projects.
-// `layout` picks the composition used for it in the Work section.
+// Featured client work. Every site below carries a "weonedigital" credit in its own HTML (checked 2026-11-27);
+// stacks were read from each live page's source. Screenshots in /public/projects were captured from the live sites.
+// Add a project: add an object, then drop <slug>-full.jpg (1440 wide; any height) and <slug>-mobile.jpg (390×844) into /public/projects.
 export type Project = {
   slug: string;
   title: string;
   client: string;
   category: string;
-  year: string;
   overview: string;
   responsibilities: string[];
   challenge: string;
   solution: string;
   stack: string[];
-  liveUrl?: string;
+  liveUrl: string;
   repoUrl?: string;
   images: { full: string; mobile: string };
-  layout: "wide" | "split" | "split-reverse" | "stacked";
 };
+
+const php = ["PHP", "HTML5", "CSS3", "JavaScript", "Bootstrap", "jQuery", "Swiper"];
 
 export const projects: Project[] = [
   {
-    slug: "hiseyeness",
-    title: "HIS Eyeness",
-    client: "HIS Eyeness",
-    category: "Healthcare brand website",
-    year: "2024–25",
-    overview: "A brand website for an eye-care company, presenting its products by care area: cataract, glaucoma and external eye care.",
-    responsibilities: ["Built the responsive page layouts from the UI/UX team's designs", "Implemented the hero slider with care-area tabs", "Took the site live"],
-    challenge: "A technical product range had to stay approachable for patients and doctors alike, on every screen size.",
-    solution: "Navigation is organised around the three care areas, and a full-width slider leads with one care area at a time.",
-    stack: ["HTML5", "CSS3", "JavaScript"],
-    liveUrl: "https://hiseyeness.com/",
+    slug: "hiseyeness", title: "HIS Eyeness", client: "HIS Eyeness", category: "Healthcare brand",
+    overview: "Brand website for an eye-care company, presenting its products by care area: cataract, glaucoma and external eye care.",
+    responsibilities: ["Responsive page layouts from the UI/UX team's designs", "Hero slider with care-area tabs", "Launch on the live domain"],
+    challenge: "A technical product range had to stay approachable for patients and doctors alike.",
+    solution: "Navigation built around the three care areas, with a full-width slider that leads with one area at a time.",
+    stack: [...php, "GSAP"], liveUrl: "https://hiseyeness.com/",
     images: { full: "/projects/hiseyeness-full.jpg", mobile: "/projects/hiseyeness-mobile.jpg" },
-    layout: "wide",
   },
   {
-    slug: "gcs-technology",
-    title: "GCS Technology",
-    client: "GCS Technology",
-    category: "Business website",
-    year: "2024–25",
-    overview: "A website for a Coimbatore IT sales and service company: products, trusted brands, services and quote requests.",
-    responsibilities: ["Developed the homepage and product category sections", "Built the brand showcase and quote call-to-action", "Made every section responsive"],
-    challenge: "A wide catalogue — desktops, laptops, printers, networking, surveillance — had to be easy to scan.",
-    solution: "Clear category cards and a brand strip, with a persistent “Get a quote” action so visitors can enquire from any point.",
-    stack: ["HTML5", "CSS3", "JavaScript"],
-    liveUrl: "https://gcstechnology.in/",
+    slug: "gentech-lifts", title: "Gentech Lifts", client: "Gentech Lifts", category: "Engineering company",
+    overview: "Website for an elevator and lift company: home, hospital, commercial and goods lifts, personalisation options and mechanisms.",
+    responsibilities: ["Homepage and product sections", "Personalise-your-lift and mechanism pages", "Responsive build and launch"],
+    challenge: "Very different lift types, from home elevators to goods lifts, had to sit under one clear structure.",
+    solution: "Separate sections for elevators, personalisation and mechanisms, with a persistent contact action.",
+    stack: ["PHP", "HTML5", "CSS3", "JavaScript", "Bootstrap", "Swiper", "GSAP"], liveUrl: "https://gentechlifts.com/",
+    images: { full: "/projects/gentech-lifts-full.jpg", mobile: "/projects/gentech-lifts-mobile.jpg" },
+  },
+  {
+    slug: "gcs-technology", title: "GCS Technology", client: "GCS Technology", category: "IT sales & service",
+    overview: "Website for a Coimbatore laptop and computer service centre: products, trusted brands, services and quote requests.",
+    responsibilities: ["Homepage, product categories and brand showcase", "Quote call-to-action across the site", "Responsive build"],
+    challenge: "A wide catalogue (desktops, laptops, printers, networking, surveillance) had to be easy to scan.",
+    solution: "Category cards and a brand strip, with a “Get a quote” action reachable from any point of the page.",
+    stack: php, liveUrl: "https://gcstechnology.in/",
     images: { full: "/projects/gcs-technology-full.jpg", mobile: "/projects/gcs-technology-mobile.jpg" },
-    layout: "split",
   },
   {
-    slug: "knc-trust",
-    title: "KNC Trust",
-    client: "The Kuppuswamy Naidu Charity Trust",
-    category: "Non-profit website",
-    year: "2024–25",
-    overview: "A website for a charity trust for education and medical relief, founded in 1948 — its legacy, trustees and work.",
-    responsibilities: ["Built the storytelling homepage and about sections", "Developed the trustees, health and education pages", "Implemented the donate call-to-action"],
-    challenge: "Decades of history and many people had to be presented with dignity without overwhelming visitors.",
-    solution: "A calm, editorial layout that tells the founder's story first, then introduces the trustees and the trust's work in sections.",
-    stack: ["HTML5", "CSS3", "JavaScript"],
-    liveUrl: "https://knctrust.org/",
-    images: { full: "/projects/knc-trust-full.jpg", mobile: "/projects/knc-trust-mobile.jpg" },
-    layout: "split-reverse",
+    slug: "sri-ranga-packs", title: "Sri Ranga Packs", client: "Sri Ranga Packs", category: "Manufacturing · WordPress",
+    overview: "WordPress website for a packaging manufacturer: PVC and PP woven bags, the industries they serve, and a quote basket.",
+    responsibilities: ["WordPress pages for product ranges and applications", "Industry and product sections", "Quote and enquiry flow"],
+    challenge: "Many bag types for many industries had to be found quickly by buyers who know what they need.",
+    solution: "Products grouped by bag type and by industry, with a quote basket so buyers can request several products at once.",
+    stack: ["WordPress", "PHP", "jQuery", "Swiper"], liveUrl: "https://srirangapacks.com/",
+    images: { full: "/projects/sri-ranga-packs-full.jpg", mobile: "/projects/sri-ranga-packs-mobile.jpg" },
   },
   {
-    slug: "vinayak-concern",
-    title: "Vinayak Concern",
-    client: "Vinayak Plumbing Engineering",
-    category: "Corporate website",
-    year: "2024–25",
-    overview: "A corporate website for a plumbing engineering and MEP contractor serving apartments, malls, industries and hospitals.",
-    responsibilities: ["Developed the homepage, services and projects sections", "Built the clients and team sections", "Added a fixed enquiry tab"],
-    challenge: "The company works across many building types, so the site had to show breadth without losing focus on enquiries.",
-    solution: "Separate sections for services, projects, clients and team, with an always-visible enquiry tab on every page.",
-    stack: ["HTML5", "CSS3", "JavaScript"],
-    liveUrl: "https://vinayakconcern.com/",
+    slug: "vinayak-concern", title: "Vinayak Concern", client: "Vinayak Plumbing Engineering", category: "MEP contractor",
+    overview: "Corporate website for a plumbing engineering and MEP contractor serving apartments, malls, industries and hospitals.",
+    responsibilities: ["Homepage, services and projects sections", "Clients and team sections", "Fixed enquiry tab"],
+    challenge: "The company works across many building types; the site had to show that breadth without losing focus on enquiries.",
+    solution: "Separate sections for services, projects, clients and team, with an enquiry tab visible on every page.",
+    stack: [...php, "GSAP"], liveUrl: "https://vinayakconcern.com/",
     images: { full: "/projects/vinayak-concern-full.jpg", mobile: "/projects/vinayak-concern-mobile.jpg" },
-    layout: "stacked",
+  },
+  {
+    slug: "knc-trust", title: "KNC Trust", client: "The Kuppuswamy Naidu Charity Trust", category: "Non-profit",
+    overview: "Website for a charity trust for education and medical relief, registered in 1948: its founder's legacy, trustees and work.",
+    responsibilities: ["Storytelling homepage and about sections", "Trustees, health and education pages", "Donate call-to-action"],
+    challenge: "Decades of history and many people had to be presented with dignity without overwhelming visitors.",
+    solution: "A calm layout that tells the founder's story first, then introduces the trustees and the trust's work.",
+    stack: [...php, "GSAP"], liveUrl: "https://knctrust.org/",
+    images: { full: "/projects/knc-trust-full.jpg", mobile: "/projects/knc-trust-mobile.jpg" },
   },
 ];
 
 /** Recent work at Weone Digital (annual report, Nov 2026). No public screenshots. */
 export const moreWork = [
-  { name: "YI One store", type: "E-commerce · annual maintenance", stack: "Next.js · MongoDB", status: "Live" },
-  { name: "Narumugai", type: "Shopify store + AI product imagery", stack: "Shopify · Liquid", status: "Live" },
-  { name: "Evergreen Water Solutions", type: "Business website", stack: "WordPress", status: "Completed" },
-  { name: "Western Tour and Travel", type: "Business website", stack: "Web", status: "Completed" },
-  { name: "INNOUT", type: "Website — homepage delivered", stack: "Web", status: "In progress" },
-  { name: "Yappan Pumps", type: "Website — homepage delivered", stack: "Web", status: "In progress" },
-  { name: "Weone Digital", type: "Agency website, dashboard & CRM", stack: "In-house", status: "Ongoing" },
+  { name: "YI One store", type: "E-commerce, annual maintenance", stack: "Next.js, MongoDB" },
+  { name: "Narumugai", type: "Shopify store and AI product imagery", stack: "Shopify, Liquid" },
+  { name: "Evergreen Water Solutions", type: "Business website", stack: "WordPress" },
+  { name: "Western Tour and Travel", type: "Business website", stack: "Web" },
+  { name: "INNOUT · Yappan Pumps", type: "Homepages delivered", stack: "Web" },
+  { name: "Weone Digital", type: "Agency website, dashboard and CRM", stack: "In-house" },
 ];
 
-export const research = {
-  title: "Body language → diagnosis",
-  text: "MCA final project: an AI system that analyses patients' body language and predicts potential health conditions, using CNNs for visual features and LSTMs for movement over time.",
-  stack: ["Python", "CNN", "LSTM", "Deep learning"],
-};
+/** Short label under a card title, e.g. "WordPress" or "PHP · GSAP". */
+export const cardTag = (p: Project) => (p.stack.includes("WordPress") ? "WordPress" : `PHP · ${p.stack.includes("GSAP") ? "GSAP" : "Bootstrap"}`);
 
-/** Earlier client sites (logos from the previous portfolio). */
-export const moreClients = [
-  { name: "ARK", logo: "/clients/ark.webp" },
-  { name: "Magna", logo: "/clients/magna.webp" },
-  { name: "Nipro", logo: "/clients/nipro.webp" },
-  { name: "Sabari Kitchen", logo: "/clients/sabari-kitchen.webp" },
-  { name: "Shine Interio", logo: "/clients/shine-interio.webp" },
-  { name: "Skyline", logo: "/clients/skyline.webp" },
-];
+/** Design rows: "Worked On" and "My Featured Projects". */
+export const workedOn = projects.slice(0, 3);
+export const featured = projects.slice(3, 6);

@@ -1,134 +1,90 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { nav, site } from "@/data/site";
+import gsap from "gsap";
+import { nav } from "@/data/site";
 import { getLenis, scrollToId } from "@/lib/lenis";
+import { isReduced } from "@/lib/motion";
+import { ArrowRight } from "./Icons";
+import { openContact } from "./ContactModal";
 
-/** Tracks which section is in view (for the active nav state). */
-function useActiveSection(ids: string[]) {
-  const [active, setActive] = useState("");
-  useEffect(() => {
-    const els = ids.map((id) => document.getElementById(id)).filter(Boolean) as HTMLElement[];
-    const io = new IntersectionObserver(
-      (entries) => entries.forEach((e) => { if (e.isIntersecting) setActive(e.target.id); }),
-      { rootMargin: "-45% 0px -50% 0px" }
-    );
-    els.forEach((el) => io.observe(el));
-    return () => io.disconnect();
-  }, [ids]);
-  return active;
-}
-
-const IDS = nav.map((n) => n.id);
+export const Logo = ({ className = "" }: { className?: string }) => (
+  <span className={`text-gold-grad font-extrabold tracking-[-0.06em] ${className}`}>LV<sup className="ml-0.5 align-super text-[0.45em]">®</sup></span>
+);
 
 export default function Header() {
-  const active = useActiveSection(IDS);
+  const [active, setActive] = useState("home");
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [hidden, setHidden] = useState(false);
-  const menuRef = useRef<HTMLDivElement>(null);
-  const toggleRef = useRef<HTMLButtonElement>(null);
+  const root = useRef<HTMLElement>(null);
+  const menu = useRef<HTMLDivElement>(null);
+  const toggle = useRef<HTMLButtonElement>(null);
 
-  // background after scrolling; hide when scrolling down, show when scrolling up
   useEffect(() => {
-    let last = window.scrollY;
-    const on = () => {
-      const y = window.scrollY;
-      setScrolled(y > 12);
-      setHidden(y > 400 && y > last + 4);
-      if (y < last - 4) setHidden(false);
-      last = y;
-    };
+    if (!isReduced() && root.current) gsap.from(root.current, { yPercent: -100, autoAlpha: 0, duration: 1.1, ease: "expo.out", delay: 0.1 });
+    const on = () => setScrolled(window.scrollY > 10);
     on();
     window.addEventListener("scroll", on, { passive: true });
-    return () => window.removeEventListener("scroll", on);
+    const els = nav.map((n) => document.getElementById(n.id)).filter(Boolean) as HTMLElement[];
+    const io = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && setActive(e.target.id)), { rootMargin: "-40% 0px -55% 0px" });
+    els.forEach((el) => io.observe(el));
+    return () => { window.removeEventListener("scroll", on); io.disconnect(); };
   }, []);
 
-  // mobile menu: lock scroll, Esc to close, focus trap
   useEffect(() => {
     if (!open) return;
-    const lenis = getLenis();
-    lenis?.stop();
+    getLenis()?.stop();
     document.body.style.overflow = "hidden";
-    menuRef.current?.querySelector<HTMLElement>("a,button")?.focus();
+    menu.current?.querySelector<HTMLElement>("a")?.focus();
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") { setOpen(false); toggleRef.current?.focus(); return; }
-      if (e.key !== "Tab" || !menuRef.current) return;
-      const f = [toggleRef.current, ...Array.from(menuRef.current.querySelectorAll<HTMLElement>("a,button"))].filter(Boolean) as HTMLElement[];
-      const first = f[0], last = f[f.length - 1];
-      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
-      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      if (e.key === "Escape") { setOpen(false); toggle.current?.focus(); }
+      if (e.key === "Tab" && menu.current) {
+        const f = [toggle.current!, ...Array.from(menu.current.querySelectorAll<HTMLElement>("a,button"))];
+        if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
+        else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+      }
     };
     window.addEventListener("keydown", onKey);
-    return () => { window.removeEventListener("keydown", onKey); document.body.style.overflow = ""; lenis?.start(); };
+    return () => { window.removeEventListener("keydown", onKey); document.body.style.overflow = ""; getLenis()?.start(); };
   }, [open]);
 
   const go = (id: string) => (e: React.MouseEvent) => { e.preventDefault(); setOpen(false); scrollToId(id); };
 
   return (
-    <header
-      className={`fixed inset-x-0 top-0 z-50 transition-[transform,background-color,border-color] duration-500 ${hidden && !open ? "-translate-y-full" : ""} ${scrolled || open ? "bg-bg/85 backdrop-blur-xl border-b border-line" : "border-b border-transparent"}`}>
+    <header ref={root} className={`fixed inset-x-0 top-0 z-50 transition-[background-color,border-color] duration-500 ${scrolled || open ? "border-b border-[rgba(227,168,71,.15)] bg-[rgba(10,10,10,.82)] backdrop-blur-xl" : "border-b border-transparent"}`}>
       <div className="wrap flex h-[72px] items-center justify-between gap-6">
-        {/* Brand */}
-        <a href="#top" onClick={go("top")} className="flex items-center gap-3 shrink-0" aria-label={`${site.name} — home`}>
-          <span aria-hidden className="grid h-10 w-10 place-items-center rounded-[10px] bg-paper text-bg text-[0.95rem] font-extrabold tracking-tight">LV</span>
-          <span className="leading-tight">
-            <span className="block text-[0.95rem] font-extrabold tracking-tight">Logesh Velmurugan</span>
-            <span className="block text-[0.75rem] text-muted">{site.role}</span>
-          </span>
-        </a>
-
-        {/* Desktop nav */}
+        <a href="#home" onClick={go("home")} aria-label="Logesh Velmurugan, home"><Logo className="text-[1.75rem]" /></a>
         <nav aria-label="Primary" className="hidden lg:block">
-          <ul className="flex items-center gap-1">
+          <ul className="flex items-center gap-7 text-[0.86rem]">
             {nav.map((n) => (
               <li key={n.id}>
                 <a href={`#${n.id}`} onClick={go(n.id)} aria-current={active === n.id ? "location" : undefined}
-                  className={`relative block px-4 py-2 text-[0.92rem] font-semibold transition-colors ${active === n.id ? "text-paper" : "text-muted hover:text-paper"}`}>
+                  className={`group relative block py-2 font-medium transition-colors duration-300 ${active === n.id ? "text-[var(--gold-2)]" : "text-[var(--ivory)]/85 hover:text-[var(--ivory)]"}`}>
                   {n.label}
-                  <span aria-hidden className={`absolute left-4 right-4 -bottom-0.5 h-[2px] rounded-full bg-accent transition-transform duration-300 origin-left ${active === n.id ? "scale-x-100" : "scale-x-0"}`} />
+                  <span aria-hidden className={`absolute -bottom-0.5 left-1/2 h-[2px] w-full -translate-x-1/2 rounded-full bg-[var(--gold)] shadow-[0_0_10px_rgba(227,168,71,.9)] transition-transform duration-500 ${active === n.id ? "scale-x-100" : "scale-x-0 group-hover:scale-x-50"}`} />
                 </a>
               </li>
             ))}
           </ul>
         </nav>
-
-        <div className="hidden lg:flex items-center gap-3">
-          <a href={site.resume} download className="btn btn-outline !min-h-[2.6rem] !px-4 !text-[0.85rem]">Résumé <span className="ico" aria-hidden>↓</span></a>
-          <a href="#contact" onClick={go("contact")} className="btn btn-primary !min-h-[2.6rem] !px-5 !text-[0.85rem]">Contact me <span className="ico" aria-hidden>↗</span></a>
-        </div>
-
-        {/* Mobile toggle */}
-        <button ref={toggleRef} type="button" onClick={() => setOpen(!open)} aria-expanded={open} aria-controls="mobile-nav"
-          className="lg:hidden flex h-11 items-center gap-3 rounded-full border border-line px-4 text-[0.85rem] font-semibold">
-          {open ? "Close" : "Menu"}
-          <span aria-hidden className="relative block h-2.5 w-4">
-            <span className={`absolute left-0 h-[1.5px] w-4 bg-paper transition-all duration-300 ${open ? "top-1 rotate-45" : "top-0"}`} />
-            <span className={`absolute left-0 h-[1.5px] w-4 bg-paper transition-all duration-300 ${open ? "top-1 -rotate-45" : "top-2"}`} />
+        <button type="button" onClick={openContact} className="btn btn-line max-lg:!hidden !min-h-[2.4rem] !text-[0.82rem]">Let&apos;s Connect <ArrowRight /></button>
+        <button ref={toggle} type="button" onClick={() => setOpen(!open)} aria-expanded={open} aria-controls="mobile-menu" aria-label={open ? "Close menu" : "Open menu"}
+          className="grid h-11 w-11 place-items-center rounded-full border border-[rgba(227,168,71,.5)] lg:hidden">
+          <span aria-hidden className="relative block h-2.5 w-5">
+            <span className={`absolute left-0 h-[1.5px] w-5 bg-[var(--ivory)] transition-transform duration-300 ${open ? "top-1 rotate-45" : "top-0"}`} />
+            <span className={`absolute left-0 h-[1.5px] w-5 bg-[var(--ivory)] transition-transform duration-300 ${open ? "top-1 -rotate-45" : "top-2"}`} />
           </span>
         </button>
       </div>
-
-      {/* Mobile menu */}
-      <div id="mobile-nav" ref={menuRef} hidden={!open} className="lg:hidden h-[calc(100dvh-72px)] overflow-y-auto border-t border-line bg-bg">
-        <nav aria-label="Mobile" className="wrap flex min-h-full flex-col justify-between py-8">
+      <div id="mobile-menu" ref={menu} hidden={!open} className="h-[calc(100dvh-72px)] overflow-y-auto bg-[var(--bg)] lg:hidden">
+        <nav aria-label="Mobile" className="wrap py-6">
           <ul>
-            {nav.map((n, i) => (
-              <li key={n.id} className="border-b border-line">
-                <a href={`#${n.id}`} onClick={go(n.id)} aria-current={active === n.id ? "location" : undefined} className="flex items-baseline justify-between py-5">
-                  <span className={`text-[2.1rem] font-extrabold tracking-[-0.04em] ${active === n.id ? "text-accent" : ""}`}>{n.label}</span>
-                  <span className="font-mono text-xs text-muted">0{i + 1}</span>
-                </a>
+            {nav.map((n) => (
+              <li key={n.id} className="border-b border-[rgba(227,168,71,.12)]">
+                <a href={`#${n.id}`} onClick={go(n.id)} className={`flex items-center justify-between py-4 text-2xl font-bold ${active === n.id ? "text-gold-grad" : ""}`}>{n.label}<ArrowRight /></a>
               </li>
             ))}
           </ul>
-          <div className="mt-10 space-y-4">
-            <a href={`mailto:${site.email}`} className="block break-all text-lg font-semibold">{site.email}</a>
-            <div className="flex flex-wrap gap-3">
-              <a href={site.resume} download className="btn btn-outline">Download résumé ↓</a>
-              <a href={site.linkedin} target="_blank" rel="noopener noreferrer" className="btn btn-outline">LinkedIn ↗</a>
-              <a href={site.github} target="_blank" rel="noopener noreferrer" className="btn btn-outline">GitHub ↗</a>
-            </div>
-          </div>
+          <button type="button" onClick={() => { setOpen(false); openContact(); }} className="btn btn-gold mt-8">Let&apos;s Connect <ArrowRight /></button>
         </nav>
       </div>
     </header>
