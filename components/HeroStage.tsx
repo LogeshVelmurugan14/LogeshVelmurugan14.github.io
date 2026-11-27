@@ -4,7 +4,6 @@ import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { media } from "@/data/site";
 import { useReducedMotion } from "@/lib/motion";
-import { introDone } from "@/lib/intro";
 
 /**
  * Full-height hero character. Plays the walk-in intro once, then the seated loop.
@@ -24,7 +23,7 @@ export default function HeroStage() {
     if (!i || !l) return;
     const toLoop = () => { l.play().then(() => setPhase("loop")).catch(() => setPhase("still")); };
     let live = true;
-    introDone.then(() => { if (live) i.play().then(() => setPhase("intro")).catch(toLoop); });
+    i.play().then(() => { if (live) setPhase("intro"); }).catch(toLoop);
     i.addEventListener("ended", toLoop);
     i.addEventListener("error", toLoop);
     return () => { live = false; i.removeEventListener("ended", toLoop); i.removeEventListener("error", toLoop); };

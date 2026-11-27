@@ -10,7 +10,7 @@ export default function Packages() {
       <div className="wrap">
         <div className="text-center">
           <span data-anim="fade" className="badge">Work With Me</span>
-          <h2 id="packages-title" data-anim="heading" className="h-section mx-auto mt-4 max-w-2xl">Pick a starting point, <span className="text-gold-grad">we shape the rest.</span></h2>
+          <h2 id="packages-title" data-anim="heading" className="h-section mx-auto mt-4 max-w-4xl [text-wrap:balance]">Pick a starting point, <span className="text-gold-grad">we shape the rest.</span></h2>
         </div>
         <div className="mt-10 grid gap-5 md:grid-cols-3">
           {packages.map((p, i) => (

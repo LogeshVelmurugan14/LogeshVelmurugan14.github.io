@@ -36,7 +36,7 @@ export default function Education() {
               </span>
               <Tilt max={5}>
                 <article className="card card-hover group overflow-hidden p-6 md:p-7">
-                  <span aria-hidden className="pointer-events-none absolute -right-4 -top-6 select-none text-[6.5rem] font-extrabold leading-none tracking-[-0.06em] text-[rgba(227,168,71,.07)] transition-colors duration-500 group-hover:text-[rgba(227,168,71,.14)]">{e.short}</span>
+                  <span aria-hidden className="pointer-events-none absolute -bottom-4 right-5 select-none whitespace-nowrap text-[5.5rem] font-extrabold leading-none tracking-[-0.06em] text-[rgba(227,168,71,.07)] transition-colors duration-500 group-hover:text-[rgba(227,168,71,.14)]">{e.short}</span>
                   <div className="relative flex flex-wrap items-center justify-between gap-3">
                     <span className="text-[0.8rem] font-bold uppercase tracking-[0.14em] text-[var(--gold-2)]">{e.years}</span>
                     <span className="rounded-full border border-[var(--border-strong)] bg-[var(--glow)] px-3 py-1 text-[0.72rem] font-semibold text-[var(--gold-2)]">{e.tag}</span>

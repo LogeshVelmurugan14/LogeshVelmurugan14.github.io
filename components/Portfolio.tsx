@@ -1,7 +1,6 @@
 "use client";
 import SmoothScroll from "./SmoothScroll";
 import Anim from "./Anim";
-import IntroLoader from "./IntroLoader";
 import Cursor from "./Cursor";
 import PageWipe from "./PageWipe";
 import Header from "./Header";
@@ -26,7 +25,6 @@ export default function Portfolio() {
   return (
     <>
       <SmoothScroll />
-      <IntroLoader />
       <Header />
       <main id="main">
         <Hero />

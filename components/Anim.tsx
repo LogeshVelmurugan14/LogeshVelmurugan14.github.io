@@ -4,7 +4,6 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
 import { isReduced } from "@/lib/motion";
-import { introDone } from "@/lib/intro";
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
 
@@ -22,7 +21,7 @@ export default function Anim() {
     let cleanup = () => {};
     let cancelled = false;
     // split headings only after the web font has loaded, so line breaks are measured with the real font
-    Promise.all([document.fonts?.ready ?? Promise.resolve(), introDone]).then(() => { if (!cancelled) cleanup = setup(); });
+    (document.fonts?.ready ?? Promise.resolve()).then(() => { if (!cancelled) cleanup = setup(); });
     return () => { cancelled = true; cleanup(); };
   }, []);
   return null;
