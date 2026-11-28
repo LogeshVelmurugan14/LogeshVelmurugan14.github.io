@@ -27,9 +27,14 @@ export default function Footer() {
           <button type="button" onClick={openContact} className="btn btn-line ml-2">Contact Me <ArrowRight /></button>
         </div>
       </div>
-      <div className="wrap flex flex-col gap-2 border-t border-[var(--border)] py-5 text-xs text-[var(--muted)] sm:flex-row sm:justify-between">
-        <p>© {new Date().getFullYear()} Logesh Velmurugan. All rights reserved.</p>
-        <a href={site.resume} download className="u-link w-fit">Download Résumé</a>
+      <div className="wrap flex flex-col items-center gap-3 border-t border-[var(--border)] py-6 text-center text-[0.82rem] text-[var(--muted)] sm:flex-row sm:justify-between sm:text-left">
+        <p>
+          Copyright © {new Date().getFullYear()} <span className="font-semibold text-[var(--ivory)]">Logesh Velmurugan</span>. All rights reserved.
+        </p>
+        <p className="flex items-center gap-4">
+          <span>Designed &amp; developed by <span className="text-gold-grad font-semibold">Logesh</span></span>
+          <a href={site.resume} download className="u-link w-fit">Download Résumé</a>
+        </p>
       </div>
     </footer>
   );

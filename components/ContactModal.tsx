@@ -13,22 +13,27 @@ export const openContact = () => window.dispatchEvent(new Event("lv:contact"));
 type Fields = { name: string; email: string; message: string };
 const EMPTY: Fields = { name: "", email: "", message: "" };
 
-/** 1) NEXT_PUBLIC_FORM_ENDPOINT (Formspree / Web3Forms)  2) Netlify Forms on Netlify  3) otherwise say nothing was sent. */
+/**
+ * Delivery: 1) NEXT_PUBLIC_FORM_ENDPOINT (Formspree / Web3Forms) if set, 2) Netlify Forms on Netlify,
+ * 3) otherwise FormSubmit (formsubmit.co), which emails site.email directly with no account
+ * (the very first message sends a one-time activation link to that inbox).
+ */
 async function send(f: Fields) {
-  const payload = { ...f, subject: `Portfolio enquiry from ${f.name}` };
-  if (site.formEndpoint) {
-    const res = await fetch(site.formEndpoint, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify({ ...payload, ...(site.formAccessKey ? { access_key: site.formAccessKey } : {}) }) });
-    let body: { success?: boolean; ok?: boolean; error?: string; message?: string } = {};
-    try { body = await res.json(); } catch { /* non-JSON */ }
-    if (!res.ok || body.success === false || body.ok === false) throw new Error(body.error || body.message || `status ${res.status}`);
-    return;
-  }
-  if (site.onNetlify) {
-    const res = await fetch("/__forms.html", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: new URLSearchParams({ "form-name": "contact", ...payload }).toString() });
+  const subject = `Portfolio enquiry from ${f.name}`;
+  if (site.onNetlify && !site.formEndpoint) {
+    const res = await fetch("/__forms.html", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: new URLSearchParams({ "form-name": "contact", ...f, subject }).toString() });
     if (!res.ok) throw new Error(`status ${res.status}`);
     return;
   }
-  throw new Error("NOT_CONFIGURED");
+  const custom = !!site.formEndpoint;
+  const url = custom ? site.formEndpoint : `https://formsubmit.co/ajax/${encodeURIComponent(site.email)}`;
+  const payload = custom
+    ? { ...f, subject, ...(site.formAccessKey ? { access_key: site.formAccessKey } : {}) }
+    : { ...f, _subject: subject, _replyto: f.email, _template: "table", _captcha: "false" };
+  const res = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(payload) });
+  let body: { success?: boolean | string; ok?: boolean; error?: string; message?: string } = {};
+  try { body = await res.json(); } catch { /* non-JSON */ }
+  if (!res.ok || body.success === false || body.success === "false" || body.ok === false) throw new Error(body.error || body.message || `status ${res.status}`);
 }
 
 export default function ContactModal() {
