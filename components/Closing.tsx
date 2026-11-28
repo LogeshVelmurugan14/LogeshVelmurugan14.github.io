@@ -7,7 +7,7 @@ import { GoldStreaks } from "./Decor";
 import { openContact } from "./ContactModal";
 
 // one glowing floor ring, drawn twice: the back half sits behind the character, the front half in front of him
-const ring = "pointer-events-none absolute bottom-[2%] left-1/2 h-[10%] w-[62%] max-w-[420px] -translate-x-1/2 rounded-[50%] border-2 border-[rgba(245,199,107,.8)] shadow-[0_0_18px_rgba(227,168,71,.55),inset_0_0_14px_rgba(227,168,71,.35)] mix-blend-screen";
+const ring = "pointer-events-none absolute bottom-[2%] left-1/2 h-[10%] w-[86%] max-w-[420px] sm:w-[62%] -translate-x-1/2 rounded-[50%] border-2 border-[rgba(245,199,107,.8)] shadow-[0_0_18px_rgba(227,168,71,.55),inset_0_0_14px_rgba(227,168,71,.35)] mix-blend-screen";
 
 /**
  * Closing call to action with the full-body character standing inside a glowing floor ring.
@@ -54,6 +54,8 @@ export default function Closing() {
               ? <video ref={vid} src={media.ctaVideo} muted loop playsInline preload="metadata" aria-hidden className="feather-floor absolute bottom-0 left-1/2 h-full w-auto max-w-none -translate-x-1/2 [filter:contrast(1.22)_brightness(0.93)]" />
               : <Image src={media.standing} alt="Logesh Velmurugan, illustrated, standing with hands in pockets" width={941} height={1672} sizes="(min-width: 1024px) 30vw, 70vw" className="feather-floor absolute bottom-0 left-1/2 h-full w-auto max-w-none -translate-x-1/2" />}
           </div>
+          {/* back half again, over the video (whose black background would hide it), cut away where his legs stand */}
+          <div aria-hidden className={`${ring} [clip-path:inset(-10%_-10%_50%_-10%)] [mask-image:linear-gradient(90deg,#000_30%,transparent_37%,transparent_63%,#000_70%)]`} />
           {/* front half of the ring, drawn over his legs */}
           <div aria-hidden className={`${ring} [clip-path:inset(50%_-10%_-50%_-10%)]`} />
           {/* light spilling up from the floor where he stands */}
