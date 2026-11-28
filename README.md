@@ -29,3 +29,9 @@ Opens from "Let's Connect" / "Contact Me". Sends through `NEXT_PUBLIC_FORM_ENDPO
 2. On netlify.com: **Add new site → Import from GitHub** → pick the repo. Build settings come from `netlify.toml`.
 3. In **Site settings → Environment variables** add `NEXT_PUBLIC_SITE_URL` = your live address (e.g. `https://logesh.netlify.app`), then redeploy. This makes the share preview (`/og.png`), sitemap and Google data point at the real site.
 4. Contact form: works automatically on Netlify (Netlify Forms; messages appear under **Forms** and can be emailed to you). Or set `NEXT_PUBLIC_FORM_ENDPOINT=https://api.web3forms.com/submit` and `NEXT_PUBLIC_FORM_ACCESS_KEY` (free key from web3forms.com) to deliver straight to your inbox anywhere.
+
+## Put it online with GitHub Pages (free)
+1. Create a **public** repository named `<your-username>.github.io` (this name serves the site at `https://<your-username>.github.io` with no sub-path).
+2. Push this project to its `main` branch.
+3. Repo **Settings → Pages → Source: GitHub Actions**. The workflow in `.github/workflows/deploy.yml` builds and publishes on every push.
+4. Optional: in **Settings → Secrets and variables → Actions → Variables** add `FORM_ENDPOINT` (`https://api.web3forms.com/submit`) and `FORM_ACCESS_KEY` so the contact form sends to your inbox. Without them it offers to email you instead.
