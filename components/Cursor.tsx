@@ -49,8 +49,8 @@ export default function Cursor() {
 
   return (
     <>
-      <div ref={ring} aria-hidden className="pointer-events-none fixed left-0 top-0 z-[250] hidden h-9 w-9 rounded-full border border-[rgb(var(--a)/.70)] transition-colors duration-300 [@media(pointer:fine)]:block" />
-      <div ref={dot} aria-hidden className="pointer-events-none fixed left-0 top-0 z-[251] hidden h-1.5 w-1.5 rounded-full bg-[rgb(var(--a2))] [@media(pointer:fine)]:block" />
+      <div ref={ring} aria-hidden className="pointer-events-none invisible fixed left-0 top-0 z-[250] hidden h-9 w-9 rounded-full border border-[rgb(var(--a)/.70)] transition-colors duration-300 [@media(pointer:fine)]:block" />
+      <div ref={dot} aria-hidden className="pointer-events-none invisible fixed left-0 top-0 z-[251] hidden h-1.5 w-1.5 rounded-full bg-[rgb(var(--a2))] [@media(pointer:fine)]:block" />
     </>
   );
 }

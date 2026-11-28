@@ -57,7 +57,7 @@ export default function HeroStage() {
       {!reduced && (
         <>
           <video ref={intro} src={media.heroIntro} muted playsInline preload="auto" aria-hidden className={`${vid} ${phase === "intro" ? "opacity-100" : "opacity-0"}`} />
-          <video ref={loop} src={media.heroLoop} muted loop playsInline preload="auto" aria-hidden className={`${vid} ${phase === "loop" ? "opacity-100" : "opacity-0"}`} />
+          <video ref={loop} src={media.heroLoop} muted loop playsInline preload="metadata" aria-hidden className={`${vid} ${phase === "loop" ? "opacity-100" : "opacity-0"}`} />
         </>
       )}
       {/* soft light pool on the floor, in front of the chair base (never behind the character) */}

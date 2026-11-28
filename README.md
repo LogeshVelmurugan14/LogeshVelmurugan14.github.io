@@ -23,3 +23,9 @@ npm run build && npm start   # production
 
 ## Contact form
 Opens from "Let's Connect" / "Contact Me". Sends through `NEXT_PUBLIC_FORM_ENDPOINT` (Formspree / Web3Forms) if set, or Netlify Forms when deployed on Netlify (`public/__forms.html`). Otherwise it says nothing was sent and offers email.
+
+## Put it online (Netlify, free)
+1. Push this folder to a GitHub repository.
+2. On netlify.com: **Add new site → Import from GitHub** → pick the repo. Build settings come from `netlify.toml`.
+3. In **Site settings → Environment variables** add `NEXT_PUBLIC_SITE_URL` = your live address (e.g. `https://logesh.netlify.app`), then redeploy. This makes the share preview (`/og.png`), sitemap and Google data point at the real site.
+4. Contact form: works automatically on Netlify (Netlify Forms; messages appear under **Forms** and can be emailed to you). Or set `NEXT_PUBLIC_FORM_ENDPOINT=https://api.web3forms.com/submit` and `NEXT_PUBLIC_FORM_ACCESS_KEY` (free key from web3forms.com) to deliver straight to your inbox anywhere.

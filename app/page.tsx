@@ -6,11 +6,12 @@ export default function Home() {
     "@context": "https://schema.org",
     "@type": "Person",
     name: site.name,
-    jobTitle: "Creative Developer",
-    worksFor: { "@type": "Organization", name: "Weone Digital" },
+    jobTitle: "Full Stack Developer",
+    worksFor: { "@type": "Organization", name: "WeOne Digital Pvt. Ltd." },
     url: site.url,
     sameAs: [site.linkedin, site.github],
-    knowsAbout: ["Next.js", "React", "WordPress", "Shopify", "PHP", "Node.js"],
+    knowsAbout: ["Next.js", "React", "TypeScript", "WordPress", "Shopify", "PHP", "Node.js", "MySQL", "Java", "Spring Boot"],
+    image: `${site.url}/og.png`,
     address: { "@type": "PostalAddress", addressLocality: "Coimbatore", addressCountry: "IN" },
   };
   return (

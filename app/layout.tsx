@@ -8,6 +8,8 @@ export const metadata: Metadata = {
   title: site.title,
   description: site.description,
   alternates: { canonical: "/" },
+  keywords: ["Logesh Velmurugan", "Full Stack Developer", "Web Developer Coimbatore", "Next.js developer", "Shopify developer", "WordPress developer", "React developer India"],
+  authors: [{ name: site.name, url: site.url }],
   openGraph: { title: site.title, description: site.description, url: site.url, siteName: site.name, type: "website", images: [{ url: "/og.png", width: 1200, height: 630, alt: site.name }] },
   twitter: { card: "summary_large_image", title: site.title, description: site.description, images: ["/og.png"] },
   robots: { index: true, follow: true },
