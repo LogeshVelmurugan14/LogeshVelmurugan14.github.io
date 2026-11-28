@@ -50,7 +50,11 @@ function setup(): () => void {
             // gradient text does not survive being split: give each gold word its own gradient
             s.words.forEach((w) => { if ((w as HTMLElement).closest(".text-gold-grad")) (w as HTMLElement).classList.add("text-gold-grad"); });
             gsap.set(el, { autoAlpha: 1 });
-            gsap.from(s.words, { yPercent: 115, rotate: 3, duration: 1.1, ease: "expo.out", stagger: 0.045, ...base });
+            // line masks crop descenders (g, y, p): give them room below and at the sides
+            (s.masks as HTMLElement[] | undefined)?.forEach((m) => { m.style.padding = "0 0.08em 0.16em"; m.style.margin = "0 -0.08em -0.16em"; });
+            gsap.from(s.words, { yPercent: 115, rotate: 3, duration: 1.1, ease: "expo.out", stagger: 0.045, ...base,
+              // once revealed, restore the original markup so nothing stays clipped
+              onComplete: () => { s.revert(); gsap.set(el, { autoAlpha: 1 }); } });
             break;
           }
           case "card":
