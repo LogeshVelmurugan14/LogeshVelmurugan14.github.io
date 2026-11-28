@@ -3,10 +3,10 @@ import Image from "next/image";
 import { education, media } from "@/data/site";
 import { Orbit, Tilt } from "./Decor";
 
-const glyph: Record<string, string> = {
-  cap: "M12 4 2 9l10 5 8-4v6h2V9zM6 12.2V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-3.8l-6 3z",
-  code: "M8.6 16.6 4 12l4.6-4.6L10 8.8 6.8 12l3.2 3.2zm6.8 0L14 15.2l3.2-3.2L14 8.8l1.4-1.4L20 12z",
-  gear: "M19.4 13a7.5 7.5 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7 7 0 0 0-1.7-1L15 3.3h-4l-.4 2.6a7 7 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.5 7.5 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1a7 7 0 0 0 1.7 1l.4 2.6h4l.4-2.6a7 7 0 0 0 1.7-1l2.5 1 2-3.5zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z",
+const glyph: Record<string, string[]> = {
+  cap: ["M21.42 10.92a1 1 0 0 0-.02-1.84L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.83l8.57 3.91a2 2 0 0 0 1.66 0z", "M22 10v6", "M6 12.5V16a6 3 0 0 0 12 0v-3.5"],
+  code: ["m16 18 6-6-6-6", "m8 6-6 6 6 6", "m14.5 4-5 16"],
+  gear: ["M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z", "M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"],
 };
 
 /** Education: books as the centrepiece, three rich timeline cards with everything visible. */
@@ -31,8 +31,8 @@ export default function Education() {
           <span aria-hidden data-anim="line" className="absolute bottom-6 left-[15px] top-6 w-[2px] rounded-full bg-gradient-to-b from-[rgb(var(--a2))] via-[rgb(var(--a))] to-[rgb(var(--a)/.10)] md:left-[23px]" />
           {education.map((e, i) => (
             <li key={e.title} className="relative" data-anim="card" data-delay={(0.15 * i).toFixed(2)}>
-              <span aria-hidden className="absolute -left-10 top-7 grid h-8 w-8 place-items-center rounded-full bg-[radial-gradient(circle,rgb(var(--a3)),rgb(var(--a4)))] shadow-[0_0_8px_rgb(var(--a)/.35)] md:-left-14 md:h-12 md:w-12">
-                <svg viewBox="0 0 24 24" className="h-4 w-4 md:h-6 md:w-6" fill="rgb(var(--on-accent))"><path d={glyph[e.icon]} fillRule="evenodd" /></svg>
+              <span aria-hidden className="absolute -left-10 top-7 grid h-8 w-8 place-items-center rounded-full border border-[var(--border-strong)] bg-[var(--bg)] text-[var(--gold-2)] shadow-[0_0_0_4px_var(--bg),0_0_14px_var(--glow)] md:-left-14 md:h-12 md:w-12">
+                <svg viewBox="0 0 24 24" className="h-4 w-4 md:h-[22px] md:w-[22px]" fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round">{glyph[e.icon].map((d) => <path key={d} d={d} />)}</svg>
               </span>
               <Tilt max={5}>
                 <article className="card card-hover group overflow-hidden p-6 md:p-7">

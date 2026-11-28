@@ -12,11 +12,38 @@ export default function ThemeToggle({ className = "" }: { className?: string }) 
   const [theme, setTheme] = useState<Theme>("dark");
   useEffect(() => { setTheme((document.documentElement.dataset.theme as Theme) || "dark"); }, []);
 
-  const toggle = () => {
+  const toggle = (e: React.MouseEvent<HTMLButtonElement>) => {
     const next: Theme = theme === "dark" ? "light" : "dark";
-    document.documentElement.dataset.theme = next;
-    try { localStorage.setItem(KEY, next); } catch { /* storage blocked */ }
-    setTheme(next);
+    const root = document.documentElement;
+    const apply = () => {
+      root.dataset.theme = next;
+      try { localStorage.setItem(KEY, next); } catch { /* storage blocked */ }
+      setTheme(next);
+    };
+
+    // circular reveal that grows out of the switch (View Transitions API)
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const doc = document as Document & { startViewTransition?: (cb: () => void) => { ready: Promise<void> } };
+    if (reduced) { apply(); return; }
+    if (!doc.startViewTransition) {
+      // fallback: a short colour cross-fade on every element
+      root.classList.add("theme-fade");
+      apply();
+      window.setTimeout(() => root.classList.remove("theme-fade"), 650);
+      return;
+    }
+    const r = e.currentTarget.getBoundingClientRect();
+    const x = r.left + r.width / 2, y = r.top + r.height / 2;
+    const end = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+    root.classList.add("theme-vt");
+    const vt = doc.startViewTransition(apply);
+    vt.ready.then(() => {
+      const anim = root.animate(
+        { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${end}px at ${x}px ${y}px)`] },
+        { duration: 900, easing: "cubic-bezier(.65,0,.35,1)", pseudoElement: "::view-transition-new(root)" },
+      );
+      anim.finished.finally(() => root.classList.remove("theme-vt"));
+    }).catch(() => root.classList.remove("theme-vt"));
   };
 
   const light = theme === "light";
