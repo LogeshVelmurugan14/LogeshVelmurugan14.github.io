@@ -10,7 +10,7 @@ export default function Home() {
     worksFor: { "@type": "Organization", name: "WeOne Digital Pvt. Ltd." },
     url: site.url,
     sameAs: [site.linkedin, site.github],
-    knowsAbout: ["Next.js", "React", "TypeScript", "WordPress", "Shopify", "PHP", "Node.js", "MySQL", "Java", "Spring Boot"],
+    knowsAbout: ["Next.js", "React", "TypeScript", "WordPress", "Shopify", "PHP", "Node.js", "MongoDB", "MySQL", "Java", "Spring Boot"],
     image: `${site.url}/og.png`,
     address: { "@type": "PostalAddress", addressLocality: "Coimbatore", addressCountry: "IN" },
   };

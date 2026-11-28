@@ -41,16 +41,16 @@ export const nav = [
 ];
 
 export const stats = [
-  { icon: "briefcase", value: 1.5, suffix: "+", decimals: 1, label: "Years Experience" },
+  { icon: "briefcase", value: 2, suffix: "+", decimals: 0, label: "Years Experience" },
   { icon: "trophy", value: 50, suffix: "+", decimals: 0, label: "Projects Delivered" },
   { icon: "pin", text: "Coimbatore", label: "India" },
   { icon: "rocket", value: 80, suffix: "+", decimals: 0, label: "Performance & SEO Tasks" },
 ] as const;
 
 export const education = [
-  { years: "2020 – 2023", title: "Bachelor of Commerce", short: "B.Com", org: "Mother Theresa Arts and Science College, Theni", note: "Business, accounting and economics: the analytical base I bring to every client brief.", tag: "Graduated", icon: "cap" },
-  { years: "2023 – 2025", title: "Master of Computer Applications", short: "MCA", org: "Karpagam Academy of Higher Education, Coimbatore", note: "Focused on full stack web development. Final project: AI that predicts health conditions from body language (CNN + LSTM).", tag: "CGPA 8.4", icon: "code" },
-  { years: "Certification", title: "Java Full Stack Development", short: "Java FS", org: "ExcelR, Bangalore", note: "Java, Spring Boot, React, SQL and REST APIs for end-to-end applications.", tag: "Java · Spring Boot", icon: "gear" },
+  { years: "Jun 2020 – May 2023", title: "Bachelor of Commerce", short: "B.Com", org: "Mother Theresa Arts and Science College, Theni", note: "Business, accounting and economics: the analytical base I bring to every client brief.", tag: "Graduated", icon: "cap" },
+  { years: "Jun 2023 – May 2025", title: "Master of Computer Applications", short: "MCA", org: "Karpagam Academy of Higher Education, Coimbatore", note: "Focused on full stack web development. Final project: AI that predicts health conditions from body language (CNN + LSTM).", tag: "CGPA 8.4", icon: "code" },
+  { years: "Jun – Oct 2025", title: "Java Full Stack Development", short: "Java FS", org: "ExcelR Institute, Bangalore", note: "Java, Spring Boot, SQL, frontend and backend development for end-to-end applications.", tag: "Java · Spring Boot", icon: "gear" },
 ];
 
 export const tools = [
@@ -66,11 +66,12 @@ export const services = [
   "WordPress Websites & Plugins", "Custom Digital Solutions",
 ];
 
-// Résumé (Dec 2024 – May 2025) + annual report (Dec 2025 – present) + ExcelR certification.
+// From the résumé (Nov 2026 version).
 export const journey = [
   { period: "Dec 2025 – Present", title: "Web Developer", org: "WeOne Digital Pvt. Ltd." },
-  { period: "Dec 2024 – May 2025", title: "Frontend Developer", org: "WeOne Digital Pvt. Ltd." },
-  { period: "Certification", title: "Java Full Stack Development", org: "ExcelR, Bangalore" },
+  { period: "Jun 2025 – Nov 2025", title: "Freelance Web Developer", org: "WeOne Digital Pvt. Ltd." },
+  { period: "Dec 2024 – May 2025", title: "Web Development Intern", org: "WeOne Digital Pvt. Ltd." },
+  { period: "Jun – Oct 2025", title: "Java Full Stack Certification", org: "ExcelR Institute, Bangalore" },
 ];
 
 /** "Currently" strip. From the 2025–26 annual report (current work and goals). */
@@ -87,7 +88,7 @@ export const codeLines = [
   "  role: \"Full Stack Developer\",",
   "  company: \"WeOne Digital\",",
   "  location: \"Coimbatore, India\",",
-  "  stack: [\"Next.js\", \"React\", \"PHP\", \"Node.js\", \"MySQL\"],",
+  "  stack: [\"Next.js\", \"React\", \"Node.js\", \"PHP\", \"MongoDB\", \"MySQL\"],",
   "  cms: [\"WordPress\", \"Shopify\"],",
   "  projectsDelivered: \"50+\",",
   "  learning: \"Java Full Stack · Spring Boot\",",
