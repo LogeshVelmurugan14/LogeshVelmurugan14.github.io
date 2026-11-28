@@ -49,7 +49,7 @@ export default function ThemeToggle({ className = "" }: { className?: string }) 
   const light = theme === "light";
   return (
     <button type="button" role="switch" aria-checked={light} aria-label="Light mode" onClick={toggle} title={light ? "Switch to dark mode" : "Switch to light mode"}
-      className={`relative h-[30px] w-[58px] shrink-0 rounded-full border transition-colors duration-500 ${light ? "border-[rgba(160,112,40,.35)] bg-[#EADFCB]" : "border-white/10 bg-[#1b1b1b]"} shadow-[inset_0_1px_3px_rgba(0,0,0,.45)] ${className}`}>
+      className={`relative h-[30px] w-[58px] shrink-0 rounded-full border transition-colors duration-500 ${light ? "border-[rgba(37,99,235,.3)] bg-[#E3E9F5]" : "border-white/10 bg-[#0d1322]"} shadow-[inset_0_1px_3px_rgba(0,0,0,.45)] ${className}`}>
       {/* moon + stars (visible in dark mode, right side) */}
       <span aria-hidden className={`absolute right-[7px] top-1/2 -translate-y-1/2 transition-all duration-500 ${light ? "scale-50 opacity-0" : "scale-100 opacity-100"}`}>
         <svg viewBox="0 0 24 24" width="15" height="15" fill="#F5F0E8"><path d="M19.5 14.6A7.5 7.5 0 0 1 9.4 4.5a7.5 7.5 0 1 0 10.1 10.1z" /></svg>

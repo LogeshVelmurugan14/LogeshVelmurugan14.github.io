@@ -16,7 +16,7 @@ export default function Packages() {
           {packages.map((p, i) => (
             <article key={p.name} data-anim="card" data-delay={(i * 0.1).toFixed(2)}
               className={`card card-hover relative flex flex-col p-6 md:p-7 ${p.featured ? "border-[var(--gold)]/60 bg-[linear-gradient(180deg,var(--glow),transparent_60%)] md:-mt-3 md:mb-3" : ""}`}>
-              {p.featured && <span className="absolute -top-3 left-6 rounded-full bg-[linear-gradient(90deg,rgb(var(--a)),rgb(var(--a3)))] px-3 py-1 text-[0.7rem] font-bold uppercase tracking-[0.14em] text-[rgb(var(--on-accent))]">Most popular</span>}
+              {p.featured && <span className="absolute -top-3 left-6 rounded-full bg-[linear-gradient(90deg,rgb(var(--a4)),rgb(var(--a)))] px-3 py-1 text-[0.7rem] font-bold uppercase tracking-[0.14em] text-[rgb(var(--on-accent))]">Most popular</span>}
               <h3 className="text-[1.25rem] font-extrabold">{p.name}</h3>
               <p className="mt-1 text-[0.9rem] text-[var(--muted)]">{p.for}</p>
               <p className="mt-5 text-[1.7rem] font-extrabold tracking-[-0.02em]">{p.price ? <><span className="text-[0.85rem] font-semibold text-[var(--muted)]">from </span>{p.price}</> : <span className="text-gold-grad">Custom quote</span>}</p>

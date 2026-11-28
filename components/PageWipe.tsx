@@ -28,7 +28,7 @@ export default function PageWipe() {
     return () => window.removeEventListener("lv:wipe", on);
   }, []);
   return (
-    <div ref={el} aria-hidden className="pointer-events-none invisible fixed inset-0 z-[200] grid place-items-center bg-[linear-gradient(180deg,rgb(var(--a4)),rgb(var(--a))_45%,rgb(var(--a3)))]">
+    <div ref={el} aria-hidden className="pointer-events-none invisible fixed inset-0 z-[200] grid place-items-center bg-[linear-gradient(180deg,rgb(var(--a5)),rgb(var(--a4))_50%,rgb(var(--a)))]">
       <span className="text-[clamp(3rem,10vw,7rem)] font-extrabold tracking-[-0.06em] text-[rgb(var(--on-accent))]">LV<sup className="text-[0.4em]">®</sup></span>
     </div>
   );
