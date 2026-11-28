@@ -7,7 +7,7 @@ import { GoldStreaks } from "./Decor";
 import { openContact } from "./ContactModal";
 
 // one glowing floor ring, drawn twice: the back half sits behind the character, the front half in front of him
-const ring = "pointer-events-none absolute bottom-[2%] left-1/2 h-[10%] w-[86%] max-w-[420px] sm:w-[62%] -translate-x-1/2 rounded-[50%] border-2 border-[rgba(245,199,107,.8)] shadow-[0_0_18px_rgba(227,168,71,.55),inset_0_0_14px_rgba(227,168,71,.35)] mix-blend-screen";
+const ring = "pointer-events-none absolute bottom-[2%] left-1/2 h-[10%] w-[86%] max-w-[420px] sm:w-[62%] -translate-x-1/2 rounded-[50%] border-2 border-[rgb(var(--a2)/.8)] shadow-[0_0_18px_rgb(var(--a)/.55),inset_0_0_14px_rgb(var(--a)/.35)] mix-blend-screen";
 
 /**
  * Closing call to action with the full-body character standing inside a glowing floor ring.
@@ -47,7 +47,7 @@ export default function Closing() {
         </div>
         <div data-anim="image" className="relative mx-auto h-[70svh] max-h-[720px] w-full">
           {/* back half of the ring + the lit floor inside it */}
-          <div aria-hidden className={`${ring} bg-[radial-gradient(closest-side,rgba(227,168,71,.3),transparent)]`} />
+          <div aria-hidden className={`${ring} bg-[radial-gradient(closest-side,rgb(var(--a)/.3),transparent)]`} />
           {/* character: his legs fade out right at the ring's centre line, so he stands inside it */}
           <div className="absolute inset-x-0 bottom-[4.5%] top-[2%]">
             {media.ctaVideo
@@ -59,7 +59,7 @@ export default function Closing() {
           {/* front half of the ring, drawn over his legs */}
           <div aria-hidden className={`${ring} [clip-path:inset(50%_-10%_-50%_-10%)]`} />
           {/* light spilling up from the floor where he stands */}
-          <div aria-hidden className="pointer-events-none absolute bottom-[3%] left-1/2 h-[9%] w-[30%] -translate-x-1/2 rounded-[50%] bg-[radial-gradient(closest-side,rgba(247,213,139,.35),transparent)] mix-blend-screen" />
+          <div aria-hidden className="pointer-events-none absolute bottom-[3%] left-1/2 h-[9%] w-[30%] -translate-x-1/2 rounded-[50%] bg-[radial-gradient(closest-side,rgb(var(--a3)/.35),transparent)] mix-blend-screen" />
         </div>
       </div>
     </section>

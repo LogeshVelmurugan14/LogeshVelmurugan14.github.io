@@ -43,7 +43,7 @@ export default function Showcase() {
 
   return (
     <section id="showcase" data-scope="dark" aria-labelledby="showcase-title" className="relative overflow-hidden py-16 md:py-24">
-      <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(50%_45%_at_50%_62%,rgba(227,168,71,.16),transparent_70%)]" />
+      <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(50%_45%_at_50%_62%,rgb(var(--a)/.16),transparent_70%)]" />
       <div className="wrap relative">
         <div className="mx-auto max-w-2xl text-center">
           <span data-anim="fade" className="badge">Responsive by Design</span>
@@ -54,7 +54,7 @@ export default function Showcase() {
         <div ref={stage} className="relative mx-auto mt-14 w-full max-w-[1000px] [perspective:1600px] md:mt-20">
           {/* laptop */}
           <div data-dev="laptop" className="relative mx-auto w-[86%] md:w-[74%]" style={{ transformStyle: "preserve-3d" }}>
-            <div className="rounded-t-[8px] border border-[#2c2a27] sm:rounded-t-[12px] lg:rounded-t-[18px] bg-[#0d0d0d] p-[1.6%] shadow-[0_0_0_1px_rgba(227,168,71,.18),0_30px_60px_-35px_rgba(0,0,0,.8)]">
+            <div className="rounded-t-[8px] border border-[#2c2a27] sm:rounded-t-[12px] lg:rounded-t-[18px] bg-[#0d0d0d] p-[1.6%] shadow-[0_0_0_1px_rgb(var(--a)/.18),0_30px_60px_-35px_rgba(0,0,0,.8)]">
               <div className="relative aspect-[16/10] overflow-hidden rounded-[3px] lg:rounded-[6px]"><Screen src={SCREENS.desktop} alt="This portfolio on a laptop" speed={38} sizes="(min-width: 1024px) 60vw, 86vw" /></div>
             </div>
             <div className="relative mx-auto h-[14px] w-[116%] -translate-x-[7%] rounded-b-[14px] bg-gradient-to-b from-[#3a3631] via-[#1c1a18] to-[#0b0b0b] shadow-[0_14px_24px_-14px_rgba(0,0,0,.8)] md:h-[18px]">
@@ -63,13 +63,13 @@ export default function Showcase() {
           </div>
           {/* tablet */}
           <div data-dev="tablet" className="absolute bottom-[-6%] left-0 w-[30%] md:w-[24%]" style={{ transform: "rotateY(12deg)" }}>
-            <div className="rounded-[10px] border-[4px] border-[#1c1b19] bg-[#1c1b19] shadow-[0_0_0_1px_rgba(227,168,71,.3),0_20px_40px_-25px_rgba(0,0,0,.8)] sm:rounded-[14px] sm:border-[6px] lg:rounded-[24px] lg:border-[9px]">
+            <div className="rounded-[10px] border-[4px] border-[#1c1b19] bg-[#1c1b19] shadow-[0_0_0_1px_rgb(var(--a)/.3),0_20px_40px_-25px_rgba(0,0,0,.8)] sm:rounded-[14px] sm:border-[6px] lg:rounded-[24px] lg:border-[9px]">
               <div className="relative aspect-[3/4] overflow-hidden rounded-[6px] sm:rounded-[8px] lg:rounded-[14px]"><Screen src={SCREENS.tablet} alt="This portfolio on a tablet" speed={30} sizes="25vw" /></div>
             </div>
           </div>
           {/* phone */}
           <div data-dev="phone" className="absolute bottom-[-8%] right-[2%] w-[19%] md:w-[15%]" style={{ transform: "rotateY(-12deg)" }}>
-            <div className="relative rounded-[12px] border-[3px] border-[#1c1b19] bg-[#1c1b19] shadow-[0_0_0_1px_rgba(227,168,71,.35),0_20px_40px_-25px_rgba(0,0,0,.8)] sm:rounded-[16px] sm:border-[4px] lg:rounded-[30px] lg:border-[7px]">
+            <div className="relative rounded-[12px] border-[3px] border-[#1c1b19] bg-[#1c1b19] shadow-[0_0_0_1px_rgb(var(--a)/.35),0_20px_40px_-25px_rgba(0,0,0,.8)] sm:rounded-[16px] sm:border-[4px] lg:rounded-[30px] lg:border-[7px]">
               <span aria-hidden className="absolute left-1/2 top-1 z-10 h-[3px] w-[30%] lg:top-1.5 lg:h-[5px] -translate-x-1/2 rounded-full bg-black" />
               <div className="relative aspect-[9/19.5] overflow-hidden rounded-[9px] sm:rounded-[12px] lg:rounded-[22px]"><Screen src={SCREENS.mobile} alt="This portfolio on a phone" speed={26} sizes="15vw" /></div>
             </div>

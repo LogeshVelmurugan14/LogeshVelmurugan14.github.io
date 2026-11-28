@@ -13,9 +13,9 @@ export function GoldStreaks({ className = "", variant = 0 }: { className?: strin
     <svg aria-hidden data-anim="draw" className={`pointer-events-none absolute ${className}`} viewBox="0 0 1220 560" preserveAspectRatio="none" fill="none">
       <defs>
         <linearGradient id={`streak-${variant}`} x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0" stopColor="#E3A847" stopOpacity="0" />
-          <stop offset=".5" stopColor="#F5C76B" stopOpacity=".95" />
-          <stop offset="1" stopColor="#E3A847" stopOpacity="0" />
+          <stop offset="0" style={{ stopColor: "rgb(var(--a))" }} stopOpacity="0" />
+          <stop offset=".5" style={{ stopColor: "rgb(var(--a2))" }} stopOpacity=".95" />
+          <stop offset="1" style={{ stopColor: "rgb(var(--a))" }} stopOpacity="0" />
         </linearGradient>
         <filter id={`glow-${variant}`} x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3" result="b" /><feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge></filter>
       </defs>
@@ -31,7 +31,7 @@ export function Orbit({ className = "" }: { className?: string }) {
   return (
     <svg aria-hidden data-anim="draw" className={`pointer-events-none absolute ${className}`} viewBox="0 0 400 200" fill="none">
       <defs>
-        <linearGradient id="orbit" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#F5C76B" stopOpacity=".1" /><stop offset=".5" stopColor="#F5C76B" /><stop offset="1" stopColor="#E3A847" stopOpacity=".2" /></linearGradient>
+        <linearGradient id="orbit" x1="0" y1="0" x2="1" y2="0"><stop offset="0" style={{ stopColor: "rgb(var(--a2))" }} stopOpacity=".1" /><stop offset=".5" style={{ stopColor: "rgb(var(--a2))" }} /><stop offset="1" style={{ stopColor: "rgb(var(--a))" }} stopOpacity=".2" /></linearGradient>
         <filter id="oglow"><feGaussianBlur stdDeviation="2.5" result="b" /><feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge></filter>
       </defs>
       <path d="M200 30 C 320 30, 390 70, 390 100 C 390 140, 300 175, 200 175 C 90 175, 10 140, 10 100 C 10 60, 90 30, 200 30 Z" stroke="url(#orbit)" strokeWidth="2.2" filter="url(#oglow)" />

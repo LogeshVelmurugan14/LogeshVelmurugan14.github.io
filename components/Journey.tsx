@@ -17,11 +17,11 @@ export default function Journey() {
           </div>
         </div>
         <ol className="relative space-y-10 pl-12">
-          <span aria-hidden data-anim="line" className="absolute bottom-3 left-[13px] top-3 w-[2px] rounded-full bg-gradient-to-b from-[#F5C76B] via-[#E3A847] to-[#E3A847]/15" />
+          <span aria-hidden data-anim="line" className="absolute bottom-3 left-[13px] top-3 w-[2px] rounded-full bg-gradient-to-b from-[rgb(var(--a2))] via-[rgb(var(--a))] to-[rgb(var(--a)/.15)]" />
           {journey.map((j, i) => (
             <li key={j.title} data-anim="right" data-delay={(0.15 + i * 0.18).toFixed(2)} className="relative">
-              <span aria-hidden className="absolute -left-12 top-0.5 grid h-7 w-7 place-items-center rounded-full bg-[radial-gradient(circle,#F7D58B,#C98A2E)] shadow-[0_0_8px_rgba(227,168,71,.35)]">
-                <span className="h-2.5 w-2.5 rounded-full bg-[#1b1205]" />
+              <span aria-hidden className="absolute -left-12 top-0.5 grid h-7 w-7 place-items-center rounded-full bg-[radial-gradient(circle,rgb(var(--a3)),rgb(var(--a4)))] shadow-[0_0_8px_rgb(var(--a)/.35)]">
+                <span className="h-2.5 w-2.5 rounded-full bg-[rgb(var(--on-accent))]" />
               </span>
               <p className="text-[0.85rem] text-[var(--muted)]">{j.period}</p>
               <p className="mt-1 text-lg font-bold">{j.title}</p>

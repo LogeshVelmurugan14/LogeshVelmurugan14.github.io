@@ -28,7 +28,8 @@ export default function Cursor() {
     };
     const over = (e: PointerEvent) => {
       const hot = (e.target as HTMLElement).closest("a, button, [role=switch], .card, input, textarea");
-      gsap.to(r, { scale: hot ? 1.9 : 1, backgroundColor: hot ? "rgba(227,168,71,.12)" : "rgba(227,168,71,0)", duration: 0.35, ease: "power3.out" });
+      gsap.to(r, { scale: hot ? 1.9 : 1, duration: 0.35, ease: "power3.out" });
+      r.style.backgroundColor = hot ? "rgb(var(--a) / .12)" : "transparent";
       gsap.to(d, { scale: hot ? 0.4 : 1, duration: 0.25 });
     };
     const leave = () => { gsap.to([d, r], { autoAlpha: 0, duration: 0.3 }); shown = false; };
@@ -48,8 +49,8 @@ export default function Cursor() {
 
   return (
     <>
-      <div ref={ring} aria-hidden className="pointer-events-none fixed left-0 top-0 z-[250] hidden h-9 w-9 rounded-full border border-[#E3A847]/70 [@media(pointer:fine)]:block" />
-      <div ref={dot} aria-hidden className="pointer-events-none fixed left-0 top-0 z-[251] hidden h-1.5 w-1.5 rounded-full bg-[#F5C76B] [@media(pointer:fine)]:block" />
+      <div ref={ring} aria-hidden className="pointer-events-none fixed left-0 top-0 z-[250] hidden h-9 w-9 rounded-full border border-[rgb(var(--a)/.70)] transition-colors duration-300 [@media(pointer:fine)]:block" />
+      <div ref={dot} aria-hidden className="pointer-events-none fixed left-0 top-0 z-[251] hidden h-1.5 w-1.5 rounded-full bg-[rgb(var(--a2))] [@media(pointer:fine)]:block" />
     </>
   );
 }

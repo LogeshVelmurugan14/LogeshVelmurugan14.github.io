@@ -13,7 +13,7 @@ const glyph: Record<string, string> = {
 export default function Education() {
   return (
     <section id="education" aria-labelledby="edu-title" className="relative overflow-hidden py-16 md:py-24">
-      <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(40%_55%_at_20%_60%,rgba(227,168,71,.13),transparent_70%)]" />
+      <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(40%_55%_at_20%_60%,rgb(var(--a)/.13),transparent_70%)]" />
       <div className="wrap relative grid items-center gap-12 lg:grid-cols-[0.95fr_1.25fr] lg:gap-16">
         <div>
           <span data-anim="fade" className="badge">Education</span>
@@ -28,15 +28,15 @@ export default function Education() {
         </div>
 
         <ol className="relative space-y-6 pl-10 md:pl-14">
-          <span aria-hidden data-anim="line" className="absolute bottom-6 left-[15px] top-6 w-[2px] rounded-full bg-gradient-to-b from-[#F5C76B] via-[#E3A847] to-[#E3A847]/10 md:left-[23px]" />
+          <span aria-hidden data-anim="line" className="absolute bottom-6 left-[15px] top-6 w-[2px] rounded-full bg-gradient-to-b from-[rgb(var(--a2))] via-[rgb(var(--a))] to-[rgb(var(--a)/.10)] md:left-[23px]" />
           {education.map((e, i) => (
             <li key={e.title} className="relative" data-anim="card" data-delay={(0.15 * i).toFixed(2)}>
-              <span aria-hidden className="absolute -left-10 top-7 grid h-8 w-8 place-items-center rounded-full bg-[radial-gradient(circle,#F7D58B,#C98A2E)] shadow-[0_0_8px_rgba(227,168,71,.35)] md:-left-14 md:h-12 md:w-12">
-                <svg viewBox="0 0 24 24" className="h-4 w-4 md:h-6 md:w-6" fill="#1b1205"><path d={glyph[e.icon]} fillRule="evenodd" /></svg>
+              <span aria-hidden className="absolute -left-10 top-7 grid h-8 w-8 place-items-center rounded-full bg-[radial-gradient(circle,rgb(var(--a3)),rgb(var(--a4)))] shadow-[0_0_8px_rgb(var(--a)/.35)] md:-left-14 md:h-12 md:w-12">
+                <svg viewBox="0 0 24 24" className="h-4 w-4 md:h-6 md:w-6" fill="rgb(var(--on-accent))"><path d={glyph[e.icon]} fillRule="evenodd" /></svg>
               </span>
               <Tilt max={5}>
                 <article className="card card-hover group overflow-hidden p-6 md:p-7">
-                  <span aria-hidden className="pointer-events-none absolute -bottom-4 right-5 select-none whitespace-nowrap text-[5.5rem] font-extrabold leading-none tracking-[-0.06em] text-[rgba(227,168,71,.07)] transition-colors duration-500 group-hover:text-[rgba(227,168,71,.14)]">{e.short}</span>
+                  <span aria-hidden className="pointer-events-none absolute -bottom-4 right-5 select-none whitespace-nowrap text-[5.5rem] font-extrabold leading-none tracking-[-0.06em] text-[rgb(var(--a)/.07)] transition-colors duration-500 group-hover:text-[rgb(var(--a)/.14)]">{e.short}</span>
                   <div className="relative flex flex-wrap items-center justify-between gap-3">
                     <span className="text-[0.8rem] font-bold uppercase tracking-[0.14em] text-[var(--gold-2)]">{e.years}</span>
                     <span className="rounded-full border border-[var(--border-strong)] bg-[var(--glow)] px-3 py-1 text-[0.72rem] font-semibold text-[var(--gold-2)]">{e.tag}</span>

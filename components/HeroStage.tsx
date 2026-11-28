@@ -61,7 +61,7 @@ export default function HeroStage() {
         </>
       )}
       {/* soft light pool on the floor, in front of the chair base (never behind the character) */}
-      <div aria-hidden className="pointer-events-none absolute bottom-[7%] left-1/2 h-[10%] w-[60%] -translate-x-1/2 rounded-[50%] bg-[radial-gradient(closest-side,rgba(227,168,71,.35),transparent)] mix-blend-screen" />
+      <div aria-hidden className="pointer-events-none absolute bottom-[7%] left-1/2 h-[10%] w-[60%] -translate-x-1/2 rounded-[50%] bg-[radial-gradient(closest-side,rgb(var(--a)/.35),transparent)] mix-blend-screen" />
     </div>
   );
 }

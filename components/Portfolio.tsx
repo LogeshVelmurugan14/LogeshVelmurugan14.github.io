@@ -2,6 +2,7 @@
 import SmoothScroll from "./SmoothScroll";
 import Anim from "./Anim";
 import Cursor from "./Cursor";
+import AccentToggle from "./AccentToggle";
 import PageWipe from "./PageWipe";
 import Header from "./Header";
 import Hero from "./Hero";
@@ -45,6 +46,7 @@ export default function Portfolio() {
       <Footer />
       <ContactModal />
       <PageWipe />
+      <AccentToggle />
       <Cursor />
       <Anim />
     </>

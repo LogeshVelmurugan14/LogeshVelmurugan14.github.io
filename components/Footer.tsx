@@ -13,7 +13,7 @@ const socials = [
 
 export default function Footer() {
   return (
-    <footer id="contact" className="relative mt-8 border-t border-[var(--border)] bg-[linear-gradient(180deg,rgba(227,168,71,.05),transparent_40%)]">
+    <footer id="contact" className="relative mt-8 border-t border-[var(--border)] bg-[linear-gradient(180deg,rgb(var(--a)/.05),transparent_40%)]">
       <div className="wrap flex flex-col gap-8 py-12 md:flex-row md:items-center md:justify-between">
         <div data-anim="left" className="flex items-center gap-5">
           <Logo className="text-[2.6rem]" />

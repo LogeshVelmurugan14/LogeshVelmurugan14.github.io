@@ -2,21 +2,33 @@
 @tailwind components;
 @tailwind utilities;
 
-/* ── Theme tokens. Components only use these variables, so both themes come from here. ── */
+/* ── Accent palettes (RGB channels). Gold is the default; html[data-accent="purple"] swaps them all. ── */
+:root {
+  --a: 227 168 71;  --a2: 245 199 107;  --a3: 247 213 139;  --a4: 201 138 46;  --a5: 180 122 34;   /* on dark */
+  --l1: 201 138 46; --l2: 138 92 18;  --l3: 160 112 40;  --lg-a: 180 122 34; --lg-b: 154 100 24; --lg-c: 122 76 14; /* on light */
+  --s1: 28 24 18; --s2: 14 13 11; --stage: 26 20 12; --on-accent: 27 18 5;
+}
+html[data-accent="purple"] {
+  --a: 168 85 247;  --a2: 192 132 252;  --a3: 216 180 254;  --a4: 147 51 234;  --a5: 126 34 206;
+  --l1: 147 51 234; --l2: 107 33 168; --l3: 126 34 206; --lg-a: 147 51 234; --lg-b: 126 34 206; --lg-c: 88 28 135;
+  --s1: 24 19 32; --s2: 12 10 16; --stage: 22 14 32; --on-accent: 20 6 36;
+}
+
+/* ── Theme tokens. Components only use these variables, so every theme and accent comes from here. ── */
 :root, [data-scope="dark"] {
   color-scheme: dark;
   --bg: #000000;
-  --surface-1: rgba(28, 24, 18, .92);
-  --surface-2: rgba(14, 13, 11, .96);
+  --surface-1: rgb(var(--s1) / .92);
+  --surface-2: rgb(var(--s2) / .96);
   --header-bg: rgba(8, 8, 8, .82);
-  --gold: #E3A847;        /* decorative gold */
-  --gold-2: #F5C76B;      /* gold used for text */
+  --gold: rgb(var(--a));        /* decorative accent */
+  --gold-2: rgb(var(--a2));     /* accent used for text */
   --ivory: #F5F0E8;       /* main text */
   --muted: #B3ADA4;       /* secondary text */
-  --border: rgba(227, 168, 71, .26);
-  --border-strong: rgba(227, 168, 71, .55);
-  --glow: rgba(227, 168, 71, .18);
-  --grad-a: #F7D58B; --grad-b: #E3A847; --grad-c: #C98A2E;
+  --border: rgb(var(--a) / .26);
+  --border-strong: rgb(var(--a) / .55);
+  --glow: rgb(var(--a) / .18);
+  --grad-a: rgb(var(--a3)); --grad-b: rgb(var(--a)); --grad-c: rgb(var(--a4));
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
 }
 html[data-theme="light"] {
@@ -25,24 +37,24 @@ html[data-theme="light"] {
   --surface-1: rgba(255, 255, 255, .92);
   --surface-2: rgba(250, 246, 239, .96);
   --header-bg: rgba(246, 241, 232, .85);
-  --gold: #C98A2E;
-  --gold-2: #8A5C12;
+  --gold: rgb(var(--l1));
+  --gold-2: rgb(var(--l2));
   --ivory: #1C1813;
   --muted: #5E574E;
-  --border: rgba(160, 112, 40, .28);
-  --border-strong: rgba(160, 112, 40, .6);
-  --glow: rgba(160, 112, 40, .12);
-  --grad-a: #B47A22; --grad-b: #9A6418; --grad-c: #7A4C0E;
+  --border: rgb(var(--l3) / .28);
+  --border-strong: rgb(var(--l3) / .6);
+  --glow: rgb(var(--l3) / .12);
+  --grad-a: rgb(var(--lg-a)); --grad-b: rgb(var(--lg-b)); --grad-c: rgb(var(--lg-c));
 }
 /* sections that stay dark in both themes (character art and video live on black) */
-html[data-theme="light"] [data-scope="dark"] { color-scheme: dark; --bg: #000000; --surface-1: rgba(28,24,18,.92); --surface-2: rgba(14,13,11,.96); --gold: #E3A847; --gold-2: #F5C76B; --ivory: #F5F0E8; --muted: #B3ADA4; --border: rgba(227,168,71,.26); --border-strong: rgba(227,168,71,.55); --glow: rgba(227,168,71,.18); --grad-a: #F7D58B; --grad-b: #E3A847; --grad-c: #C98A2E; }
+html[data-theme="light"] [data-scope="dark"] { color-scheme: dark; --bg: #000000; --surface-1: rgb(var(--s1) / .92); --surface-2: rgb(var(--s2) / .96); --gold: rgb(var(--a)); --gold-2: rgb(var(--a2)); --ivory: #F5F0E8; --muted: #B3ADA4; --border: rgb(var(--a) / .26); --border-strong: rgb(var(--a) / .55); --glow: rgb(var(--a) / .18); --grad-a: rgb(var(--a3)); --grad-b: rgb(var(--a)); --grad-c: rgb(var(--a4)); }
 [data-scope="dark"] { background: #000; color: var(--ivory); }
 
 html { background: var(--bg); scroll-padding-top: 80px; overflow-x: clip; transition: background-color .4s; }
 html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }
 body { background: var(--bg); color: var(--ivory); font-family: "Manrope Variable", system-ui, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: clip; transition: background-color .4s, color .4s; }
-::selection { background: var(--gold); color: #120c04; }
+::selection { background: var(--gold); color: rgb(var(--on-accent)); }
 
 @layer components {
   /* container: 80% desktop · 85% tablet · 90% mobile */
@@ -61,8 +73,8 @@ body { background: var(--bg); color: var(--ivory); font-family: "Manrope Variabl
     transition: transform .3s var(--ease), box-shadow .3s var(--ease), background-color .3s, color .3s, border-color .3s; white-space: nowrap; }
   .btn:hover { transform: translateY(-2px); }
   .btn:active { transform: translateY(0) scale(.98); }
-  .btn-gold { color: #1b1205; background: linear-gradient(180deg, #F7D58B, #E3A847 55%, #C98A2E); box-shadow: 0 6px 16px -10px rgba(201,138,46,.7), inset 0 1px 0 rgba(255,255,255,.45); }
-  .btn-gold:hover { box-shadow: 0 10px 22px -12px rgba(201,138,46,.85), inset 0 1px 0 rgba(255,255,255,.5); }
+  .btn-gold { color: rgb(var(--on-accent)); background: linear-gradient(180deg, rgb(var(--a3)), rgb(var(--a)) 55%, rgb(var(--a4))); box-shadow: 0 6px 16px -10px rgb(var(--a4) / .7), inset 0 1px 0 rgba(255,255,255,.45); }
+  .btn-gold:hover { box-shadow: 0 10px 22px -12px rgb(var(--a4) / .85), inset 0 1px 0 rgba(255,255,255,.5); }
   .btn-line { color: var(--gold-2); border: 1px solid var(--border-strong); background: transparent; }
   .btn-line:hover { background: var(--glow); border-color: var(--gold); }
   .btn::after { content: ""; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 35%, rgba(255,255,255,.3) 50%, transparent 65%); transform: translateX(-120%); transition: transform .8s var(--ease); pointer-events: none; }
@@ -80,7 +92,7 @@ body { background: var(--bg); color: var(--ivory); font-family: "Manrope Variabl
   /* art on pure black: blends into dark sections; sits on a dark "stage" panel in light mode */
   .blend { mix-blend-mode: lighten; }
   .stage { border-radius: 24px; }
-  html[data-theme="light"] .stage { background: radial-gradient(60% 70% at 50% 55%, #1a140c, #050505 75%); padding: 4%; border: 1px solid var(--border); }
+  html[data-theme="light"] .stage { background: radial-gradient(60% 70% at 50% 55%, rgb(var(--stage)), #050505 75%); padding: 4%; border: 1px solid var(--border); }
   html[data-theme="light"] [data-scope="dark"] .stage { background: none; padding: 0; border: 0; }
   /* white/ivory monochrome logos need to flip in light mode */
   html[data-theme="light"] .icon-mono { filter: invert(1) brightness(.2); }
@@ -103,7 +115,7 @@ body { background: var(--bg); color: var(--ivory); font-family: "Manrope Variabl
 
 :focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 6px; }
 .skip { position: absolute; left: -9999px; }
-.skip:focus { left: 1rem; top: 1rem; z-index: 200; background: var(--gold); color: #120c04; padding: .5rem 1rem; border-radius: .5rem; }
+.skip:focus { left: 1rem; top: 1rem; z-index: 200; background: var(--gold); color: rgb(var(--on-accent)); padding: .5rem 1rem; border-radius: .5rem; }
 .no-scrollbar { scrollbar-width: none; } .no-scrollbar::-webkit-scrollbar { display: none; }
 
 /* elements that animate in are hidden until GSAP takes over (only when JS runs and motion is allowed) */

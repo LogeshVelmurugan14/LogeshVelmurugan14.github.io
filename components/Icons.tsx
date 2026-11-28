@@ -18,7 +18,7 @@ export function StatIcon({ name, className = "" }: { name: "briefcase" | "trophy
   }[name];
   return (
     <svg aria-hidden viewBox="0 0 24 24" className={className} width="26" height="26">
-      <defs><linearGradient id={`g-${name}`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#F7D58B" /><stop offset="1" stopColor="#C98A2E" /></linearGradient></defs>
+      <defs><linearGradient id={`g-${name}`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" style={{ stopColor: "rgb(var(--a3))" }} /><stop offset="1" style={{ stopColor: "rgb(var(--a4))" }} /></linearGradient></defs>
       <path d={d} fill={`url(#g-${name})`} fillRule="evenodd" />
     </svg>
   );
@@ -27,7 +27,7 @@ export function StatIcon({ name, className = "" }: { name: "briefcase" | "trophy
 export const Check = ({ className }: P) => (
   <svg aria-hidden viewBox="0 0 20 20" width="18" height="18" className={className}>
     <circle cx="10" cy="10" r="9" fill="url(#chk)" />
-    <defs><linearGradient id="chk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#F7D58B" /><stop offset="1" stopColor="#C98A2E" /></linearGradient></defs>
-    <path d="m6 10.2 2.6 2.6L14 7.6" fill="none" stroke="#1b1205" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+    <defs><linearGradient id="chk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style={{ stopColor: "rgb(var(--a3))" }} /><stop offset="1" style={{ stopColor: "rgb(var(--a4))" }} /></linearGradient></defs>
+    <path d="m6 10.2 2.6 2.6L14 7.6" fill="none" stroke="rgb(var(--on-accent))" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
   </svg>
 );

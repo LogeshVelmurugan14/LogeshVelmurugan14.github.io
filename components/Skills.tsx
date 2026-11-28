@@ -6,7 +6,7 @@ import { Orbit, Tilt } from "./Decor";
 export default function Skills() {
   return (
     <section id="skills" aria-labelledby="skills-title" className="relative overflow-hidden py-12 md:py-16">
-      <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(40%_60%_at_85%_55%,rgba(227,168,71,.12),transparent_70%)]" />
+      <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(40%_60%_at_85%_55%,rgb(var(--a)/.12),transparent_70%)]" />
       <div className="wrap relative grid items-center gap-10 lg:grid-cols-[1.75fr_1fr]">
         <div>
           <span data-anim="fade" className="badge">Tools &amp; Skills</span>

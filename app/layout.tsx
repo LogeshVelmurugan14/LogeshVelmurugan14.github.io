@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = { themeColor: [{ media: "(prefers-color-scheme: light)", color: "#F6F1E8" }, { media: "(prefers-color-scheme: dark)", color: "#000000" }] };
 
 // Hide animated elements only when JS runs; reveal everything if animations haven't started after 4s.
-const boot = `(function(){var d=document.documentElement;var t;try{t=localStorage.getItem("lv-theme")}catch(e){}if(t!=="light"&&t!=="dark"){t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"}d.dataset.theme=t})();document.documentElement.classList.add("js");setTimeout(function(){if(!window.__animReady)document.documentElement.classList.remove('js')},4000);`;
+const boot = `(function(){var d=document.documentElement;var t;try{t=localStorage.getItem("lv-theme")}catch(e){}if(t!=="light"&&t!=="dark"){t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"}d.dataset.theme=t;var a;try{a=localStorage.getItem("lv-accent")}catch(e){}if(a==="purple")d.dataset.accent=a})();document.documentElement.classList.add("js");setTimeout(function(){if(!window.__animReady)document.documentElement.classList.remove('js')},4000);`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

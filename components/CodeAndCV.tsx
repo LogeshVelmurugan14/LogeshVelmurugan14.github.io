@@ -9,10 +9,10 @@ function paint(line: string) {
   return parts.map((p, i) => {
     let c = "text-[#E9E4DA]";
     if (p.startsWith("//")) c = "text-[#8A857C] italic";
-    else if (p.startsWith("\"")) c = "text-[#F5C76B]";
-    else if (p === "const") c = "text-[#E3A847] font-semibold";
+    else if (p.startsWith("\"")) c = "text-[rgb(var(--a2))]";
+    else if (p === "const") c = "text-[rgb(var(--a))] font-semibold";
     else if (/^[{}[\]();,.:]$/.test(p)) c = "text-[#9C978E]";
-    else if (/^\s*\w+$/.test(p) && i === 0) c = "text-[#F2DDB0]";
+    else if (/^\s*\w+$/.test(p) && i === 0) c = "text-[rgb(var(--a3))]";
     return <span key={i} className={c}>{p}</span>;
   });
 }
@@ -59,7 +59,7 @@ export default function CodeAndCV() {
                 {shown.map((l, i) => (
                   <div key={i} className="flex">
                     <span className="mr-5 w-5 shrink-0 select-none text-right text-white/25">{i + 1}</span>
-                    <span className="whitespace-pre">{paint(l)}{i === shown.length - 1 && <span className={`ml-px inline-block h-[1.1em] w-[0.55em] translate-y-[0.2em] bg-[#F5C76B] ${typing ? "" : "animate-pulse"}`} />}</span>
+                    <span className="whitespace-pre">{paint(l)}{i === shown.length - 1 && <span className={`ml-px inline-block h-[1.1em] w-[0.55em] translate-y-[0.2em] bg-[rgb(var(--a2))] ${typing ? "" : "animate-pulse"}`} />}</span>
                   </div>
                 ))}
               </code>

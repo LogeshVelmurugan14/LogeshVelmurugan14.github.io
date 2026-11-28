@@ -78,7 +78,7 @@ export default function ContactModal() {
   }
 
   if (!open) return null;
-  const field = (k: keyof Fields) => `w-full rounded-xl border bg-[var(--surface-2)] px-4 py-3 text-sm outline-none transition-colors focus:border-[var(--gold-2)] placeholder:text-[var(--muted)]/70 ${errors[k] ? "border-[#E8A3A3]" : "border-[rgba(227,168,71,.3)]"}`;
+  const field = (k: keyof Fields) => `w-full rounded-xl border bg-[var(--surface-2)] px-4 py-3 text-sm outline-none transition-colors focus:border-[var(--gold-2)] placeholder:text-[var(--muted)]/70 ${errors[k] ? "border-[#E8A3A3]" : "border-[rgb(var(--a)/.3)]"}`;
   const mailto = `mailto:${site.email}?subject=${encodeURIComponent("Portfolio enquiry")}&body=${encodeURIComponent(f.message)}`;
 
   return createPortal(
