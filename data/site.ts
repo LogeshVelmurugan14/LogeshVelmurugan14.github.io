@@ -7,7 +7,7 @@ export const site = {
   description: "I'm Logesh Velmurugan, a passionate developer building modern websites, web applications and meaningful digital experiences.",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://example.netlify.app",
   email: process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "logeshvakkaliga14@gmail.com",
-  linkedin: "https://www.linkedin.com/in/logesh-velmurugan-1a5a54254",
+  linkedin: "https://www.linkedin.com/in/logesh-velmurugan-900043296/",
   github: "https://github.com/LogeshVelmurugan14",
   resume: "/resume/Logesh-Velmurugan-Resume.pdf",
   formEndpoint: process.env.NEXT_PUBLIC_FORM_ENDPOINT ?? "",
