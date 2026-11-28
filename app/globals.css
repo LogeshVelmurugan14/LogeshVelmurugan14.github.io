@@ -2,16 +2,11 @@
 @tailwind components;
 @tailwind utilities;
 
-/* ── Accent palettes (RGB channels). Gold is the default; html[data-accent="purple"] swaps them all. ── */
+/* ── Accent palettes (RGB channels). Change these to re-colour the whole site. ── */
 :root {
   --a: 227 168 71;  --a2: 245 199 107;  --a3: 247 213 139;  --a4: 201 138 46;  --a5: 180 122 34;   /* on dark */
   --l1: 201 138 46; --l2: 138 92 18;  --l3: 160 112 40;  --lg-a: 180 122 34; --lg-b: 154 100 24; --lg-c: 122 76 14; /* on light */
   --s1: 28 24 18; --s2: 14 13 11; --stage: 26 20 12; --on-accent: 27 18 5;
-}
-html[data-accent="purple"] {
-  --a: 168 85 247;  --a2: 192 132 252;  --a3: 216 180 254;  --a4: 147 51 234;  --a5: 126 34 206;
-  --l1: 147 51 234; --l2: 107 33 168; --l3: 126 34 206; --lg-a: 147 51 234; --lg-b: 126 34 206; --lg-c: 88 28 135;
-  --s1: 24 19 32; --s2: 12 10 16; --stage: 22 14 32; --on-accent: 20 6 36;
 }
 
 /* ── Theme tokens. Components only use these variables, so every theme and accent comes from here. ── */
